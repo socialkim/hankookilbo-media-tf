@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국일보 미디어경영 TF · 3차 교육 실습 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1A1A2E;--navy-l:#2D2D44;--bg:#F5F5F5;--card:#fff;--border:#E5E7EB;--text:#18181B;--text2:#71717A;--text3:#A1A1AA;--blue:#1A56DB;--green:#059669;--amber:#F59E0B;--red:#DC2626;--purple:#7C3AED;--cyan:#0891B2;--violet:#9333EA;--teal:#4ECDC4;--blue-l:#EFF6FF;--green-l:#ECFDF5;--amber-l:#FFFBEB;--red-l:#FEF2F2;--purple-l:#F5F3FF;--cyan-l:#ECFEFF;--radius:14px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--font:'Noto Sans KR',sans-serif;--mono:'JetBrains Mono',monospace}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.65}
+.container{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+
+.hero{background:linear-gradient(135deg,#0F1B3A,var(--navy));color:#fff;padding:48px 24px 40px;text-align:center;border-radius:0 0 24px 24px;margin-bottom:32px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(78,205,196,.15),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);padding:6px 18px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:14px;color:var(--teal)}
+.hero h1{font-size:clamp(24px,4.5vw,34px);font-weight:900;margin-bottom:6px;letter-spacing:-.5px}
+.hero p{font-size:clamp(14px,2.5vw,17px);opacity:.75}
+.hero-meta{margin-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:13px;opacity:.6}
+
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
+@media(max-width:700px){.toc{grid-template-columns:repeat(2,1fr)}}
+.toc-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:all .2s;border-top:4px solid}
+.toc-item:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.toc-item .dept{font-size:10px;font-weight:700;letter-spacing:.5px;margin-bottom:4px;text-transform:uppercase}
+.toc-item .num{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.toc-item .title{font-size:15px;font-weight:800;margin-bottom:4px}
+.toc-item .sub{font-size:11px;color:var(--text3)}
+
+.topic{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:0;margin-bottom:24px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:20px}
+.topic-header{padding:24px;color:#fff;display:flex;align-items:center;gap:16px}
+.topic-header .num{font-size:32px;font-weight:900;font-family:'Arial Black';opacity:.4}
+.topic-header h2{font-size:22px;font-weight:800;margin-bottom:2px}
+.topic-header p{font-size:13px;opacity:.85}
+.topic-body{padding:24px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.tool-card{background:#F9FAFB;border:1px solid var(--border);border-radius:10px;padding:14px}
+.tool-card .name{font-size:14px;font-weight:800;margin-bottom:4px}
+.tool-card .desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+@media(max-width:700px){.workflow{grid-template-columns:1fr 1fr}}
+.step{background:#F9FAFB;border:1px solid var(--border);border-radius:10px;padding:14px}
+.step .step-num{display:inline-block;width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:24px;margin-bottom:6px}
+.step .step-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.step .step-desc{font-size:11px;color:var(--text2);line-height:1.4}
+
+.prompt-block{background:#F9FAFB;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;position:relative}
+.prompt-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.prompt-badge{font-size:10px;padding:2px 10px;border-radius:999px;font-weight:700}
+.prompt-badge.tiro{background:#DBEAFE;color:#1D4ED8}
+.prompt-badge.gpt{background:#D1FAE5;color:#059669}
+.prompt-badge.claude{background:#FEF3C7;color:#D97706}
+.prompt-badge.gemini{background:#E0E7FF;color:#4338CA}
+.prompt-badge.gpts{background:#FCE7F3;color:#BE185D}
+.prompt-badge.python{background:#DBEAFE;color:#1E40AF}
+.prompt-badge.workflow{background:#F3E8FF;color:#6B21A8}
+.prompt-title{font-weight:700;font-size:14px;flex:1}
+.prompt-body{font-family:var(--mono);font-size:12px;background:var(--navy);border-radius:8px;padding:14px 60px 14px 14px;color:#fff;white-space:pre-wrap;word-break:break-word;position:relative;line-height:1.6}
+.copy-btn{position:absolute;top:10px;right:10px;background:var(--teal);color:var(--navy);border:none;border-radius:8px;padding:5px 14px;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.copy-btn:hover{background:#fff}
+.copy-btn.copied{background:var(--green);color:#fff}
+
+.limit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:600px){.limit-grid{grid-template-columns:1fr}}
+.limit-box,.future-box{border-radius:10px;padding:16px}
+.limit-box{background:var(--red-l);border:1px solid #FECACA}
+.future-box{background:var(--green-l);border:1px solid #A7F3D0}
+.limit-box h4{color:var(--red);font-size:13px;font-weight:700;margin-bottom:8px}
+.future-box h4{color:var(--green);font-size:13px;font-weight:700;margin-bottom:8px}
+.limit-box ul,.future-box ul{padding-left:18px;font-size:12px;line-height:1.6}
+.limit-box li{color:#7F1D1D;margin-bottom:4px}
+.future-box li{color:#065F46;margin-bottom:4px}
+
+.tool-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tool-link{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;color:#fff;transition:opacity .2s}
+.tool-link:hover{opacity:.85}
+.tool-link.tiro{background:linear-gradient(135deg,#2563EB,#60A5FA)}
+.tool-link.gpt{background:linear-gradient(135deg,#10B981,#34D399)}
+.tool-link.claude{background:linear-gradient(135deg,#D97706,#F59E0B)}
+.tool-link.gemini{background:linear-gradient(135deg,#4F46E5,#6366F1)}
+.tool-link.gpts{background:linear-gradient(135deg,#BE185D,#EC4899)}
+.tool-link.canva{background:linear-gradient(135deg,#0891B2,#06B6D4)}
+.tool-link.notebook{background:linear-gradient(135deg,#7C3AED,#A78BFA)}
+
+code{background:#F1F5F9;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:13px;color:#1E40AF}
+
+.summary-bar{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px 24px;margin-bottom:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.summary-bar .icon{font-size:28px}
+.summary-bar .msg{font-size:14px;font-weight:500;flex:1}
+.summary-bar .msg strong{color:var(--teal)}
+
+.section-title{font-size:22px;font-weight:800;color:var(--navy);margin:36px 0 16px;display:flex;align-items:center;gap:10px}
+.subhead{font-size:14px;font-weight:700;color:var(--navy);margin:18px 0 8px}
+
+.tip-box{background:var(--amber-l);border:1px solid #FDE68A;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:13px;color:#92400E;line-height:1.5}
+.tip-box strong{color:#78350F}
+
+.footer{text-align:center;padding:40px 0;color:var(--text3);font-size:12px;border-top:1px solid var(--border);margin-top:40px}
+
+.comp-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
+.comp-table th{background:var(--navy);color:#fff;padding:10px;text-align:left;font-weight:700}
+.comp-table td{padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table tr:nth-child(even) td{background:#FAFAFA}
+
+.sample-card{background:linear-gradient(135deg,#1A56DB 0%,#2563EB 100%);color:#fff;border-radius:14px;padding:18px 22px;margin:14px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sample-card .icon{font-size:32px}
+.sample-card .info{flex:1;min-width:200px}
+.sample-card .info h4{font-size:15px;font-weight:800;margin-bottom:4px}
+.sample-card .info p{font-size:12px;opacity:.9;line-height:1.5}
+.sample-card .btn{background:#fff;color:#1A56DB;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+.update-banner{background:linear-gradient(135deg,#10B981,#06B6D4);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:20px}
+.update-banner .label{display:inline-block;background:rgba(255,255,255,.2);font-size:10px;font-weight:800;letter-spacing:.5px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.update-banner h4{font-size:17px;font-weight:800;margin-bottom:6px}
+.update-banner p{font-size:13px;opacity:.95;line-height:1.5}
+
+.dept-badge{display:inline-block;background:rgba(255,255,255,.2);font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px;color:#fff;text-transform:uppercase;letter-spacing:.5px}
+
+.gugun-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0;font-size:11px}
+@media(max-width:600px){.gugun-grid{grid-template-columns:repeat(3,1fr)}}
+.gugun-item{background:#F9FAFB;border:1px solid var(--border);border-radius:6px;padding:6px 8px;text-align:center;font-weight:600;color:var(--text2)}
+
+.case-card{background:#F9FAFB;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:12px;line-height:1.55;color:var(--text2)}
+.case-card .case-num{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:10px;padding:2px 8px;border-radius:999px;margin-right:8px}
+.case-card .case-title{font-weight:700;color:var(--text);font-size:13px;margin-bottom:4px}
+
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:700px){.cost-grid{grid-template-columns:1fr 1fr}}
+.cost-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;border-top:3px solid}
+.cost-card .city{font-size:13px;font-weight:800;margin-bottom:4px}
+.cost-card .price{font-size:18px;font-weight:900;color:var(--navy);margin-bottom:2px}
+.cost-card .unit{font-size:10px;color:var(--text3);font-weight:600}
+.cost-card .src{font-size:9px;color:var(--text3);margin-top:6px;font-style:italic}
+
+/* 주제 01 메타 방법론용 추가 스타일 */
+.key-insight{background:linear-gradient(135deg,#1E3A8A,#1E40AF);color:#fff;border-radius:12px;padding:18px 22px;margin:14px 0 22px;border-left:5px solid #60A5FA}
+.key-insight .insight-label{font-size:11px;font-weight:800;letter-spacing:1px;color:#93C5FD;margin-bottom:8px}
+.key-insight .insight-quote{font-size:18px;font-weight:800;line-height:1.5;margin-bottom:8px;color:#fff}
+.key-insight .insight-quote u{text-decoration:underline;text-decoration-color:#60A5FA;text-decoration-thickness:3px;text-underline-offset:4px}
+.key-insight .insight-detail{font-size:13px;line-height:1.6;color:#DBEAFE}
+
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 22px}
+@media(max-width:900px){.method-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.method-grid{grid-template-columns:1fr}}
+.method-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;border-top:4px solid #1A56DB;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.method-card .method-num{font-size:11px;font-weight:800;color:#1A56DB;letter-spacing:1.5px;margin-bottom:6px}
+.method-card .method-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px}
+.method-card .method-desc{font-size:12px;line-height:1.55;color:var(--text2)}
+
+.expected-result{background:#ECFDF5;border-left:4px solid #059669;border-radius:8px;padding:12px 16px;margin:10px 0 18px}
+.expected-result .result-label{font-size:11px;font-weight:800;color:#065F46;letter-spacing:0.5px;margin-bottom:6px}
+.expected-result ul{margin:0;padding-left:18px;font-size:12px;line-height:1.7;color:#064E3B}
+.expected-result ul li strong{color:#065F46}
+
+.callout-blue{background:#EFF6FF;border-left:4px solid #1A56DB;border-radius:6px;padding:12px 16px;margin:12px 0 18px;font-size:12.5px;line-height:1.65;color:#1E3A8A}
+.callout-blue strong{color:#1A56DB}
+.callout-amber{background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:6px;padding:12px 16px;margin:12px 0 18px;font-size:12.5px;line-height:1.65;color:#78350F}
+.callout-amber strong{color:#B45309}
+
+/* ========== 탭 네비게이션 시스템 ========== */
+.tab-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--border);display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 -24px 24px;padding:0 24px}
+.tab-nav::-webkit-scrollbar{height:4px}
+.tab-nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.tab-btn{flex:1;min-width:140px;padding:14px 14px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-family:inherit;text-align:left;transition:all .15s;color:inherit;white-space:nowrap}
+.tab-btn:hover{background:rgba(15,27,58,.04)}
+.tab-btn.active{border-bottom-color:var(--tab-c);background:rgba(15,27,58,.03)}
+.tab-btn .tab-row1{display:flex;align-items:center;gap:8px}
+.tab-btn .tab-num{font-size:18px;font-weight:900;color:var(--text3);letter-spacing:-.5px;line-height:1}
+.tab-btn.active .tab-num{color:var(--tab-c)}
+.tab-btn .tab-dept{font-size:9px;font-weight:800;color:var(--tab-c);letter-spacing:.5px;background:var(--tab-cl);padding:2px 6px;border-radius:4px}
+.tab-btn .tab-title{font-size:12px;font-weight:700;color:var(--text);line-height:1.3;margin-top:2px}
+.tab-btn.active .tab-title{color:var(--tab-c)}
+.tab-btn.tab-summary{border-left:1px dashed var(--border)}
+
+@media(max-width:900px){
+  .tab-nav{margin:0 -16px 18px;padding:0 16px}
+  .tab-btn{min-width:120px;padding:11px 10px}
+  .tab-btn .tab-num{font-size:15px}
+  .tab-btn .tab-title{font-size:11px}
+}
+
+/* 탭 콘텐츠 - 한 번에 하나만 표시 */
+.topic{display:none;animation:tabFade .25s ease-out}
+.topic.active{display:block}
+@keyframes tabFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">한국일보 미디어경영 TF · 3차 교육</div>
+  <h1>실제 업무에 적용하는 6가지 AI 활용</h1>
+  <p>광고사업본부 · 경영기획실 · 독자마케팅국 부서별 맞춤 실습</p>
+  <div class="hero-meta"><span>2026.06.09 (화) 11:00-13:00 · 120분</span><span>김덕진 소장 · ITCL</span></div>
+</div>
+
+<div class="container">
+
+<div class="summary-bar">
+  <div class="icon">🎯</div>
+  <div class="msg">각 부서가 요청한 <strong>6가지 실제 업무 과제</strong>를 중심으로 진행합니다. 모든 실습은 <strong>업로드해 주신 실제 자료</strong>를 기반으로 · 회의 후 바로 적용 가능한 워크플로우 완성이 목표입니다.</div>
+</div>
+
+<!-- 탭 네비게이션 -->
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" data-tab="topic1" style="--tab-c:#1A56DB;--tab-cl:#DBEAFE">
+    <div class="tab-row1"><span class="tab-num">01</span><span class="tab-dept">광고사업본부</span></div>
+    <span class="tab-title">협찬제안서 자동화</span>
+  </button>
+  <button class="tab-btn" data-tab="topic2" style="--tab-c:#DC2626;--tab-cl:#FEE2E2">
+    <div class="tab-row1"><span class="tab-num">02</span><span class="tab-dept">광고사업본부</span></div>
+    <span class="tab-title">비주얼 콘텐츠</span>
+  </button>
+  <button class="tab-btn" data-tab="topic3" style="--tab-c:#F59E0B;--tab-cl:#FEF3C7">
+    <div class="tab-row1"><span class="tab-num">03</span><span class="tab-dept">광고사업본부</span></div>
+    <span class="tab-title">배너 소재 제작</span>
+  </button>
+  <button class="tab-btn" data-tab="topic4" style="--tab-c:#7C3AED;--tab-cl:#EDE9FE">
+    <div class="tab-row1"><span class="tab-num">04</span><span class="tab-dept">경영기획실</span></div>
+    <span class="tab-title">이력서·자소서</span>
+  </button>
+  <button class="tab-btn" data-tab="topic-05" style="--tab-c:#0891B2;--tab-cl:#CFFAFE">
+    <div class="tab-row1"><span class="tab-num">05</span><span class="tab-dept">경영기획실</span></div>
+    <span class="tab-title">특파원 체제비</span>
+  </button>
+  <button class="tab-btn" data-tab="topic-06" style="--tab-c:#059669;--tab-cl:#D1FAE5">
+    <div class="tab-row1"><span class="tab-num">06</span><span class="tab-dept">독자마케팅국</span></div>
+    <span class="tab-title">전화번호 페이지</span>
+  </button>
+  <button class="tab-btn tab-summary" data-tab="summary" style="--tab-c:#0F1B3A;--tab-cl:#E5E7EB">
+    <div class="tab-row1"><span class="tab-num">🎯</span><span class="tab-dept">종합</span></div>
+    <span class="tab-title">정리·로드맵</span>
+  </button>
+</nav>
+
+<!-- ============================================ -->
+<!-- 주제 01: 협찬제안서/기획서 자동화 -->
+<!-- ============================================ -->
+<div class="topic active" id="topic1">
+  <div class="topic-header" style="background:var(--blue)">
+    <div class="num">01</div>
+    <div><h2>협찬제안서·기획서 자동화 <span class="dept-badge">광고사업본부</span></h2><p>"이런 자동화를 만들어 줘" · ChatGPT/Gemini에게 도구를 설계하게 하는 법</p></div>
+  </div>
+  <div class="topic-body">
+
+    <div class="key-insight">
+      <div class="insight-label">💡 핵심 인사이트</div>
+      <div class="insight-quote">"AI를 <u>도구로 쓰지</u> 말고, <u>도구를 만들어 달라고</u> 하세요."</div>
+      <div class="insight-detail">오늘 배울 것은 25개 공문이 아닙니다. <strong>AI에게 자동화 도구 자체를 설계하게 만드는 4단계 방법론</strong>입니다. 한 번 익히면 협찬제안서, KPI 보고서, 행사 보고서, 사내 공지 등 어떤 반복 업무에도 같은 패턴으로 적용됩니다.</div>
+    </div>
+
+    <h3 class="subhead">🎯 실습 목표</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px">제공된 <strong>강북구청 공문 .docx</strong>를 가지고, "이걸 25개로 자동화하는 시스템을 만들어 달라"는 요청을 ChatGPT/Gemini에 던지고, AI가 제안한 방법을 평가하고 실행하는 흐름을 직접 체험합니다. 마지막에는 같은 방법론을 협찬제안서/KPI 보고서에도 적용해 봅니다.</p>
+
+    <div class="sample-card">
+      <div class="icon">📄</div>
+      <div class="info">
+        <h4>제공된 실습 자료</h4>
+        <p>① 강북구청 공문 .docx (변환 대상 템플릿)<br>② 25개 자치구 .csv (자치구명·수신자명·수신부서·담당자명·팀장명·연락처)<br>③ 보도자료 작성 예시 (한국일보 기사 URL)<br>④ 주간업무·월차회의 KPI 보고서 양식</p>
+      </div>
+      <a href="./01_seoul_25gu_list.csv" class="btn" download>구청 25개 CSV →</a>
+    </div>
+
+    <h3 class="subhead">🔑 자동화 설계 4단계 방법론</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px">아래 4단계는 <strong>이 워크숍 이후에도 평생 쓸 수 있는 패턴</strong>입니다. 강북구청 공문 작업으로 익혀 두면, 다음에 협찬제안서를 만들든 행사 보고서를 만들든 똑같은 순서로 적용됩니다.</p>
+
+    <div class="method-grid">
+      <div class="method-card" style="border-top-color:var(--blue)">
+        <div class="method-num">STEP 1</div>
+        <div class="method-title">패턴 인식</div>
+        <div class="method-desc">"이 업무에서 매번 바뀌는 부분과 고정되는 부분이 뭐야?" AI에게 업무 분석을 시킵니다. 사람이 직접 패턴을 찾을 필요가 없습니다.</div>
+      </div>
+      <div class="method-card" style="border-top-color:var(--blue)">
+        <div class="method-num">STEP 2</div>
+        <div class="method-title">도구 설계 요청</div>
+        <div class="method-desc">"이런 자동화 시스템을 만들어 달라" 식의 요청. 결과물이 아닌 <strong>시스템 자체</strong>를 요청하는 것이 핵심입니다.</div>
+      </div>
+      <div class="method-card" style="border-top-color:var(--blue)">
+        <div class="method-num">STEP 3</div>
+        <div class="method-title">도구 선택·실행</div>
+        <div class="method-desc">ChatGPT(코드 실행 강점) vs Gemini(Workspace 연동 강점). 작업 성격에 맞는 도구를 선택해서 실제로 돌려 봅니다.</div>
+      </div>
+      <div class="method-card" style="border-top-color:var(--blue)">
+        <div class="method-num">STEP 4</div>
+        <div class="method-title">검증·일반화</div>
+        <div class="method-desc">"이 방법을 다른 업무에도 적용할 수 있나?" AI에게 묻고, 협찬제안서/KPI/행사 보고서로 확장합니다.</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">📝 STEP 1 · 패턴 인식 프롬프트</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px"><strong>먼저 AI에게 이 업무가 어떤 구조인지 묻습니다.</strong> 우리가 답을 알고 있어도, AI에게 분석시켜야 다음 단계 설계가 더 정교해집니다.</p>
+
+    <div class="tool-links">
+      <a href="https://chatgpt.com" target="_blank" class="tool-link gpt">ChatGPT ↗</a>
+      <a href="https://gemini.google.com" target="_blank" class="tool-link gemini">Gemini ↗</a>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT / Gemini</span><span class="prompt-title">STEP 1 · 업무 패턴 분석 요청</span></div>
+      <div class="prompt-body">[첨부] 강북구청_공문.docx
+
+[질문]
+이 공문을 서울 25개 자치구에 발송하려고 합니다.
+각 구청별로 보낼 때 어떤 부분이 매번 바뀌고, 어떤 부분이 그대로
+유지되는지를 다음 표로 정리해 주세요.
+
+표 형식:
+| 구분 | 항목 | 변동/고정 | 예시 (강북구 기준) |
+
+추가로 다음 질문에도 답해 주세요:
+1. 이 작업을 사람이 직접 하면 25개에 약 몇 시간이 걸릴까요?
+2. 자동화 가능한 비율은 어느 정도인가요? (텍스트 치환만? 표·서식도?)
+3. 자동화 도구 후보 3가지를 추천하고,
+   각각의 장단점·예상 소요시간을 비교해 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="expected-result">
+      <div class="result-label">⚡ 예상 응답</div>
+      <ul>
+        <li><strong>변동 필드 6개 발견:</strong> 자치구명, 수신자명, 수신부서, 담당자명, 팀장명, 팀장연락처</li>
+        <li><strong>고정 부분 95%:</strong> 본문 · 발신부서 · 문서번호 체계 · 서식</li>
+        <li><strong>자동화 추천:</strong> ChatGPT Code Interpreter (10분), Gemini + Apps Script (15분), Word 메일머지 (20분)</li>
+      </ul>
+    </div>
+
+    <h3 class="subhead">📝 STEP 2 · 도구 설계 요청 프롬프트</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px"><strong>"이 결과물 만들어 줘"</strong>가 아니라 <strong>"이런 시스템을 만들어 줘"</strong>라고 요청합니다. 한 번 만들면 매월 재사용할 수 있는 워크플로우가 나옵니다.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT / Gemini</span><span class="prompt-title">STEP 2 · 자동화 시스템 설계 요청</span></div>
+      <div class="prompt-body">[배경]
+한국일보 광고사업본부의 반복 업무를 자동화하려고 합니다.
+강북구청 공문 1개를 템플릿으로 사용해서, 25개 자치구별로
+맞춤 공문을 한 번에 만드는 시스템이 필요합니다.
+
+[현장 제약]
+· 사용자: Word/Excel만 다룰 수 있는 일반 직원
+· 환경: ChatGPT Plus 또는 Gemini Advanced
+· 빈도: 분기 1회 정도 사용 예정
+· 보안: 한국일보 대외 공문 (외부 클라우드 업로드 OK)
+
+[질문]
+1. 이 자동화 시스템을 만드는 가장 적합한 방식은?
+   (그 방식을 선택한 이유도 설명해 주세요)
+2. 초보자가 따라할 수 있도록 단계별 사용법을 알려 주세요.
+   (스크린샷이 필요한 부분은 어디인지도 함께)
+3. 시스템을 처음 한 번 만들 때 vs 매번 반복 사용할 때
+   필요한 작업을 분리해서 설명해 주세요.
+4. 가장 자주 발생할 실수 3가지와 예방법도 알려 주세요.
+
+[중요]
+실제 25개 파일을 지금 생성해 달라는 게 아니라,
+"이런 시스템을 만드는 방법론"을 먼저 정리해 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="callout-blue">
+      <strong>💡 왜 이렇게 묻는가?</strong><br>
+      "25개 만들어 줘"라고 하면 AI는 이번 한 번만 만들어 줍니다. "시스템을 만들어 줘"라고 하면 AI는 매뉴얼·체크리스트·재사용 가능한 워크플로우를 줍니다. 같은 데이터를 가지고 매월·매분기 반복할 때 효율 차이가 10배 이상 납니다.
+    </div>
+
+    <h3 class="subhead">⚖️ STEP 3 · ChatGPT vs Gemini · 도구 선택</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">두 도구는 같은 일을 할 수 있지만, 강점이 다릅니다. 자동화 작업의 성격에 맞춰 골라야 시간이 덜 듭니다.</p>
+
+    <table class="comp-table">
+      <tr><th style="width:18%">기준</th><th style="width:41%">ChatGPT (Plus 이상)</th><th style="width:41%">Gemini (Advanced)</th></tr>
+      <tr><td><strong>핵심 강점</strong></td><td>Code Interpreter로 파이썬 직접 실행 · .docx/.xlsx 파일 입출력</td><td>Google Workspace 통합 · Docs/Sheets에서 바로 작동 · Apps Script 자동화</td></tr>
+      <tr><td><strong>이번 작업 적합도</strong></td><td>⭐⭐⭐⭐⭐ 파일 업로드 → 24개 .docx 생성 → ZIP 다운로드까지 한 번에</td><td>⭐⭐⭐⭐ Google Drive에 템플릿이 있으면 강력 · Word 파일은 변환 필요</td></tr>
+      <tr><td><strong>학습 곡선</strong></td><td>"이 파일들로 ~~ 해 줘" 자연어만으로 OK</td><td>Workspace에 익숙하면 OK · 처음 사용 시 Drive 권한 설정 필요</td></tr>
+      <tr><td><strong>매월 재사용</strong></td><td>대화창에 같은 프롬프트 재사용 · 또는 GPTs로 저장</td><td>Gem으로 저장 · 또는 Apps Script로 완전 자동화 가능</td></tr>
+      <tr><td><strong>이번 워크숍 추천</strong></td><td><strong style="color:var(--blue)">✓ 메인 도구</strong> · .docx 파일을 그대로 다루므로 첫 시도에 가장 빠름</td><td>병행 도구 · "Google Sheets에 25개 구청 리스트가 이미 있다면" 강력</td></tr>
+    </table>
+
+    <h3 class="subhead">🛠️ STEP 3 실행 · 실제로 만들어 보기</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">STEP 2에서 받은 매뉴얼대로 ChatGPT에 실제 파일을 넣고 돌립니다. 아래는 실행용 프롬프트입니다.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT Code Interpreter</span><span class="prompt-title">STEP 3 · 25개 공문 일괄 생성 실행</span></div>
+      <div class="prompt-body">[첨부 파일]
+1. 강북구청_공문.docx (원본 템플릿)
+2. 01_seoul_25gu_list.csv (25개 자치구 데이터)
+
+[작업]
+업로드된 .docx 파일을 템플릿으로 사용해서,
+CSV에 있는 25개 자치구별로 6개 필드를 자동 교체한
+새 .docx 파일을 만들어 주세요.
+
+교체 대상 필드:
+{자치구명}, {수신자명}, {수신부서}, {담당자명},
+{담당팀장명}, {팀장연락처}
+
+[출력 규칙]
+1. 파일명: 한국일보_관내_소외계층_지원_요청_공문_[자치구명]청.docx
+2. 원본 서식(글꼴·표·여백) 100% 유지
+3. 25개 파일을 .zip으로 묶어서 다운로드 링크 제공
+
+[검증 요청]
+1. 강북구청 파일은 원본과 100% 동일한지 확인해 주세요.
+2. 임의 1개(예: 서초구청) 파일을 열어서 모든 필드가
+   올바르게 교체됐는지 보여 주세요.
+3. 만약 교체 실패한 셀이 있다면 어느 파일·어느 위치인지
+   알려 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="callout-amber">
+      <strong>⚠️ Gemini를 쓰고 싶다면</strong><br>
+      위 프롬프트를 Gemini Advanced에 넣어도 작동합니다. 다만 Gemini는 .docx를 Google Docs로 변환해서 다루기 때문에 일부 서식이 약간 변형될 수 있습니다. Google Sheets에 자치구 리스트가 이미 있다면 "이 시트에서 데이터를 가져와서 자동화해 줘"라고 요청하면 더 효율적입니다.
+    </div>
+
+    <h3 class="subhead">📝 STEP 4 · 일반화 프롬프트 (이 방법을 다른 업무로)</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px"><strong>한 번 만든 자동화 패턴이 다른 업무에도 적용되는지 AI에게 평가하게 합니다.</strong> 이 단계가 가장 중요합니다. 협찬제안서, KPI 보고서, 행사 보고서 등으로 확장 가능 여부가 결정됩니다.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge claude">Claude / ChatGPT / Gemini</span><span class="prompt-title">STEP 4 · 패턴 일반화 평가</span></div>
+      <div class="prompt-body">[배경]
+방금 강북구청 공문 → 25개 자치구 자동 변환 시스템을 만들었어.
+사용한 패턴은 다음과 같아.
+
+[적용한 패턴]
+1. 고정 템플릿 1개 (강북구청 .docx)
+2. 변동 데이터 표 1개 (25개 자치구 .csv, 6개 필드)
+3. AI가 템플릿 + 데이터를 결합해서 N개 결과물 일괄 생성
+
+[질문]
+이 패턴을 한국일보 광고사업본부의 다음 업무에도 적용할 수 있는지
+각각 평가하고, 적용 가능하다면 어떻게 구성할지 알려 줘.
+
+업무 1 · 협찬제안서 작성 (광고주별 맞춤)
+업무 2 · 주간업무·월차 KPI 보고서 (매월 같은 양식, 데이터만 바뀜)
+업무 3 · 행사 결과 보고서 (행사별 동일 구조, 수치만 바뀜)
+업무 4 · 사내 공지 발송 (부서별 맞춤 한 문장)
+
+각 업무별로:
+- 적용 가능한가? (예/아니오/조건부)
+- 템플릿이 될 만한 자료는?
+- 변동 데이터 표는 어떤 항목들로 구성할까?
+- 예상 시간 단축 효과는?
+- 추가 주의사항은?<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">📊 응용 · 협찬제안서 자동화 예시</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">STEP 4에서 도출한 패턴을 실제로 적용한 예시입니다. 협찬제안서는 광고주마다 맞춤이 필요하지만, 구조는 매번 비슷합니다.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT / Gemini</span><span class="prompt-title">협찬제안서 시스템 · 대상그룹 × 봉황대기 예시</span></div>
+      <div class="prompt-body">[배경]
+한국일보의 협찬제안서 작성을 자동화하고 싶어.
+구조는 같고, 광고주·행사·협찬규모만 매번 바뀌어.
+
+[고정 템플릿 항목 · 매번 같음]
+1. Executive Summary (1페이지)
+2. 행사의 가치 · 역사·미디어 노출가치
+3. 협찬 패키지 4단계 (메인/공식/공급/현물)
+4. 협찬 기업이 얻는 ROI · 미디어·브랜드·CSR·복지
+5. 과거 협찬 사례
+6. 협찬 신청 절차
+
+[이번 변동 데이터]
+- 행사명: 봉황대기 전국고교야구대회
+- 광고주: 대상그룹
+- 광고주 특성: 식품·조미료 1위, 가족 친화 브랜드
+- 협찬 규모: 3억원 메인 스폰서
+- 행사 일정: 2026년 8월 5일~15일 · 잠실야구장
+- 광고주 히스토리: 1977년 에베레스트 등반 협찬 이력
+  → 봉황대기 70년 전통 + 가족 브랜드 = '정통 + 가족' 시너지
+
+[작업 요청]
+1. 위 템플릿 6개 섹션을 이번 변동 데이터로 채워서
+   한국일보 사보 양식의 격조 있는 협찬제안서를 작성해 줘.
+2. 톤: 표·인용·수치 포함, 약 3,000자
+3. 다음에 다른 광고주로 적용할 때 어디만 바꾸면 되는지
+   템플릿 형태로 표시해 줘.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">📊 응용 · KPI 월차 보고서 자동화</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT / Gemini</span><span class="prompt-title">KPI 보고서 자동화 · 매월 같은 양식</span></div>
+      <div class="prompt-body">[자동화 목표]
+매주/매월 반복되는 KPI 보고서를 5분 만에 완성하는 시스템.
+
+[입력 데이터 · 매주/매월 새로 채움]
+- 광고 수주 건수: [이번주 신규 12건 / 누계 87건]
+- 광고 매출: [이번주 4.2억 / 누계 38억 / 목표 대비 92%]
+- 공고 영업: [이번주 28건 / 누계 312건]
+- 행사: [봉황대기 D-45 / 거북이마라톤 D-90]
+- 협찬 진행: [협상 5건 / 임박 2건 / 계약 1건]
+- 부서별 이슈: [강북팀 · 25개 구청 공문 발송 완료]
+
+[보고서 구조 · 고정]
+1. Executive Summary (3줄)
+2. 영업 실적 정량 · 전년·전주 비교 자동
+3. 진행 중 협상·계약
+4. 부서별 이슈와 다음 주 액션
+5. 도움 요청 사항 (Help Wanted)
+
+[작업]
+1. 위 구조로 약 1,500자 보고서 작성
+2. 다음 달에는 [입력 데이터] 칸만 바꾸면 그대로 사용할 수 있도록
+   템플릿 형태로 정리해 줘.
+3. 이 양식을 GPTs(또는 Gem)로 저장해서 부서원 모두가 쓰려면
+   어떻게 만들면 좋은지 단계별로 알려 줘.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h4>⚠️ 자주 하는 실수</h4>
+        <ul>
+          <li><strong>결과물만 요청:</strong> "25개 공문 만들어 줘"는 1회용. "이걸 자동화하는 시스템을 만들어 줘"로 묻기</li>
+          <li><strong>제약 조건 누락:</strong> 사용자 수준·환경·빈도·보안을 함께 알려야 적절한 도구를 추천받음</li>
+          <li><strong>검증 단계 생략:</strong> AI 결과물 25개 중 최소 3개는 직접 열어서 확인</li>
+          <li><strong>외부 클라우드 보안:</strong> 대표이사명·내부 연락처가 포함된 문서는 ChatGPT Team 이상 사용 권장</li>
+        </ul>
+      </div>
+      <div class="future-box">
+        <h4>🚀 다음 단계 (정착)</h4>
+        <ul>
+          <li>광고사업본부 GPTs/Gem "공문 변환 봇" 사내 공유</li>
+          <li>"협찬제안서 봇" "KPI 보고서 봇" 별도 운영</li>
+          <li>구청별 담당자·특성 DB를 Google Sheets에 누적</li>
+          <li>발송 후 회신율·열람율 데이터 추적 → 효과 분석</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================ -->
+<!-- 주제 02: 비주얼 콘텐츠 변환 -->
+<!-- ============================================ -->
+<div class="topic" id="topic2">
+  <div class="topic-header" style="background:var(--red)">
+    <div class="num">02</div>
+    <div><h2>비주얼 콘텐츠 변환 <span class="dept-badge">광고사업본부</span></h2><p>행사 기획안 → 카드뉴스 · 숏폼 · 홍보 문구 자동 변환</p></div>
+  </div>
+  <div class="topic-body">
+
+    <h3 class="subhead">🎯 실습 목표</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px">제공해 주신 <strong>8개 제안서 예제 케이스</strong>를 활용해, 행사 기획서를 카드뉴스 / 숏폼 스크립트 / 홍보 문구로 자동 변환하는 워크플로우를 익힙니다. <strong>봉황대기 인스타그램 5개 링크</strong>를 분석해 한국일보 스타일의 패턴도 도출합니다.</p>
+
+    <h3 class="subhead">📂 제공된 8개 제안서 케이스 (실제 업무 자료)</h3>
+    
+    <div class="case-card"><span class="case-num">CASE 1</span><div class="case-title">인천시 '반려동물의 날' 기념 행사 기획</div>한국일보가 인천시와 함께 진행할 행사 기획서. 인천시 설득용 스토리라인 필요.</div>
+    <div class="case-card"><span class="case-num">CASE 2</span><div class="case-title">세종시 '외국인 한글 문학상' 신설</div>국내 거주 외국인이 한글로 쓴 시·소설을 응모 → 10월 9일 한글날 시상. 사전 준비 우선순위.</div>
+    <div class="case-card"><span class="case-num">CASE 3</span><div class="case-title">'전국 어린이 줄넘기 왕중왕전' 대회 기획</div>한국일보 × 줄넘기협회 × 문화체육관광부 협업. ① 협회·정부와 합의 사항 ② BM 설계.</div>
+    <div class="case-card"><span class="case-num">CASE 4</span><div class="case-title">'한중일 명인전' 확장 기획</div>명인전 확장 미션. '한중일 명인전' + 이벤트 기전 형태로 1차 기획안 작성.</div>
+    <div class="case-card"><span class="case-num">CASE 5</span><div class="case-title">봉황대기 전국고교야구대회 기업 협찬 어필 포인트</div>고교야구 인기 저하 상황 + 사명감 운영 + 기업 협찬 어필 전략.</div>
+    <div class="case-card"><span class="case-num">CASE 6</span><div class="case-title">대상그룹 협찬 미팅 아젠다 설정</div>거북이마라톤 / 한중어린이명인전 / 반려동물 / 봉황대기 / 에베레스트50주년(1977년 협찬이력) 활용.</div>
+    <div class="case-card"><span class="case-num">CASE 7</span><div class="case-title">봉황대기 협찬 제안서 리뷰 (기업 관점)</div>팀원이 작성한 협찬 제안서를 기업 마케팅팀 입장에서 리뷰.</div>
+    <div class="case-card"><span class="case-num">CASE 8</span><div class="case-title">'(가칭) 펫블리런' 행사 기획서</div>한국일보×DB손해보험×한국동물병원협회 / 남산북측순환로 / 백범광장 집결. 풍성한 프로그램.</div>
+
+    <h3 class="subhead">🔬 봉황대기 인스타그램 5개 사례 분석 (벤치마킹)</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">@phoenix_ball1971 (봉황대기 공식 인스타) 카드뉴스 5건을 분석해 한국일보 스타일을 도출합니다.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT (이미지 분석)</span><span class="prompt-title">봉황대기 인스타 카드뉴스 5건 패턴 도출</span></div>
+      <div class="prompt-body">아래 5개 인스타그램 게시물 스크린샷을 분석해 봉황대기 카드뉴스의 디자인·콘텐츠 패턴을 도출해 주세요.
+
+[5개 URL]
+1. instagram.com/phoenix_ball1971/p/C_SEnY5pTOc/
+2. instagram.com/phoenix_ball1971/p/C_XcOfwhg1A/
+3. instagram.com/phoenix_ball1971/p/DNncoqbhl7i/
+4. instagram.com/phoenix_ball1971/p/DNz4K8OUkTq/
+5. instagram.com/phoenix_ball1971/p/DOBMPeLiQQc/
+
+분석 항목:
+1. 색상 팔레트 (Primary·Secondary·Accent)
+2. 폰트 패턴 (제목·본문·강조)
+3. 레이아웃 구조 (단일/그리드/타임라인 등)
+4. 텍스트 분량 (제목 자수·본문 자수)
+5. 컷 구성 (1컷, 다컷)
+6. 핵심 메시지 패턴 (5W1H 중 어느 것 강조?)
+7. CTA(Call to Action) 위치·문구
+
+도출 결과:
+- 한국일보 봉황대기 스타일의 "디자인 시스템" 한 페이지
+- 새 카드뉴스 제작 시 참고할 체크리스트 10개
+- 가장 효과 좋은 1개 게시물 추천 이유<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">🎨 행사 기획안 → 카드뉴스 자동 변환 (8케이스 응용)</h3>
+
+    <div class="workflow">
+      <div class="step"><span class="step-num" style="background:var(--red)">1</span><div class="step-title">기획안 입력</div><div class="step-desc">8케이스 중 1개 또는 새 행사 기획안 .docx 첨부</div></div>
+      <div class="step"><span class="step-num" style="background:var(--red)">2</span><div class="step-title">카드뉴스 구조 설계</div><div class="step-desc">5~8컷 시나리오<br>각 컷 카피 + 비주얼</div></div>
+      <div class="step"><span class="step-num" style="background:var(--red)">3</span><div class="step-title">GPT Images 2.0 생성</div><div class="step-desc">한글 텍스트 직접 렌더링 가능<br>일관 스타일 8장</div></div>
+      <div class="step"><span class="step-num" style="background:var(--red)">4</span><div class="step-title">Canva 최종 보정</div><div class="step-desc">브랜드 로고·CTA 합성<br>인스타 1:1 비율 익스포트</div></div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT Images 2.0 (Thinking 모드)</span><span class="prompt-title">행사 기획안 → 8컷 카드뉴스 시나리오</span></div>
+      <div class="prompt-body">아래 행사 기획안을 인스타그램 카드뉴스 8컷으로 변환해 주세요.
+
+[기획안 첨부 또는 본문]
+인천시 '반려동물의 날' 기념 행사
+- 주최: 한국일보 × 인천시
+- 일정: 2026년 10월 4일 (반려동물의 날)
+- 장소: 인천 송도 센트럴파크
+- 프로그램: 반려견 마라톤 / 입양 캠페인 / 동물병원 무료 검진 / 사진 콘테스트
+- 목표 참가자: 5,000명
+
+[카드뉴스 8컷 시나리오]
+1컷 - 표지 (행사명 + 임팩트 비주얼)
+2컷 - 왜 이 행사가 필요한가 (사회적 메시지)
+3컷 - 행사 핵심 정보 (일시·장소·참가비)
+4컷 - 메인 프로그램 1 (반려견 마라톤)
+5컷 - 메인 프로그램 2 (입양 캠페인)
+6컷 - 부가 프로그램 (검진·콘테스트)
+7컷 - 참여 방법 (QR + 링크)
+8컷 - 마무리 + CTA
+
+요구사항:
+- 봉황대기 카드뉴스 디자인 시스템 참고 (앞서 분석한 결과)
+- 모든 텍스트는 한글, 1:1 정사각형 비율
+- 색상: 따뜻한 파스텔 (반려동물 친화적)
+- 각 컷에 들어갈 한글 텍스트는 30자 이내
+- 폰트는 굵은 고딕 (Pretendard 느낌)
+
+먼저 8컷 시나리오 + 컷별 한글 텍스트를 출력해 주세요.
+시나리오 확정 후 이미지를 생성합니다.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">📱 행사 기획안 → 숏폼 (15초/30초) 스크립트</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT / Claude</span><span class="prompt-title">행사 기획안 → 인스타 릴스·틱톡 숏폼 스크립트</span></div>
+      <div class="prompt-body">아래 행사 기획안을 30초 숏폼 영상 스크립트로 만들어 주세요.
+
+[기획안] (CASE 8 펫블리런)
+한국일보×DB손해보험×한국동물병원협회 주최
+- 남산북측순환로 왕복 코스
+- 백범광장 집결지
+- 반려가족 대상
+
+[숏폼 구조 · 30초 = 6컷]
+00:00-00:03 (3초) 후킹: 자극적 비주얼 + 한 줄 카피
+00:03-00:08 (5초) 행사 정체: "이게 뭐냐"
+00:08-00:18 (10초) 프로그램 하이라이트 3가지
+00:18-00:25 (7초) 참여 베네핏 (왜 가야 하나)
+00:25-00:30 (5초) CTA + QR
+
+[출력 형식]
+각 컷마다:
+- 화면 묘사 (시각적으로)
+- 자막 (한글 20자 이내, 큰 글씨)
+- 보이스오버 (선택사항, 캐주얼 톤)
+- BGM 분위기 추천
+
+[추가]
+- 인스타 릴스·틱톡·유튜브 쇼츠 모두 호환 9:16 비율
+- 한국일보 로고 워터마크 위치
+- 해시태그 7개 추천<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">📢 행사 기획안 → 홍보 문구 패키지 (8종 동시)</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge claude">Claude / ChatGPT</span><span class="prompt-title">멀티 채널용 홍보 문구 일괄 생성</span></div>
+      <div class="prompt-body">아래 행사 정보를 기반으로 8개 채널용 홍보 문구를 한 번에 만들어 주세요.
+
+[행사 정보]
+- 행사명: (가칭) 펫블리런
+- 주최: 한국일보 × DB손해보험 × 한국동물병원협회
+- 일정: 2026년 10월 4일 (반려동물의 날)
+- 코스: 남산북측순환로 왕복 (3km)
+- 모집: 반려가족 1,000팀 (선착순)
+- 참가비: 가족당 1만원 (DB손해보험 후원 기념품 포함)
+
+[8개 채널용 문구]
+1. 보도자료 헤드라인 (15자 이내) + 부제 (30자) + 리드문 (200자)
+2. 인스타 캡션 (200자 이내, 이모지 포함, 해시태그 5개)
+3. 트위터/X 포스트 (140자 이내, 1줄 강렬)
+4. 페이스북 포스트 (300자, 친근한 톤)
+5. 카카오톡 채널 메시지 (100자 + 버튼 텍스트)
+6. 유튜브 영상 설명문 (300자 + 챕터 5개)
+7. 옥외 광고 카피 (한 줄 메인 + 한 줄 서브)
+8. 협찬 기업 보도자료용 인용구 (50자, 협찬사 대표 명의)
+
+각 채널의 톤·길이·청자가 다르다는 점을 반영해 주세요.
+같은 메시지라도 채널별로 미묘하게 다르게.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">🎯 8개 케이스 응용 실습</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">위 8개 케이스 중 본인 부서가 가장 자주 다루는 1개를 골라 · <strong>카드뉴스 + 숏폼 + 홍보문구 3종 세트</strong>를 한 번에 만들어 보세요. 같은 행사를 3가지 채널 형식으로 변환하는 워크플로우 체화가 목표입니다.</p>
+
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h4>⚠️ 주의사항</h4>
+        <ul>
+          <li>AI가 만든 협찬 기업명·금액·일정은 반드시 사실 확인</li>
+          <li>봉황대기 70년 등 한국일보 자산 표현은 정확하게</li>
+          <li>긴 한글은 GPT Images 2.0도 일부 깨질 수 있음 → 핵심 키워드만</li>
+          <li>인스타·페이스북 광고 정책 준수 (의료/금융 등 민감 카피 주의)</li>
+        </ul>
+      </div>
+      <div class="future-box">
+        <h4>🚀 다음 단계</h4>
+        <ul>
+          <li>광고사업본부 "행사 콘텐츠 GPTs" 운영 (8개 케이스 학습 완료 버전)</li>
+          <li>봉황대기 / 거북이마라톤 / 명인전 각각 스타일 GPTs 제작</li>
+          <li>카드뉴스 채택률 추적 → 성공 패턴 데이터화</li>
+          <li>Canva 연동: AI 시안 → Canva 자동 변환 워크플로우</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============================================ -->
+<!-- 주제 03: 배너 소재 제작 -->
+<!-- ============================================ -->
+<div class="topic" id="topic3">
+  <div class="topic-header" style="background:var(--amber)">
+    <div class="num">03</div>
+    <div><h2>온라인·지면 배너 소재 제작 <span class="dept-badge">광고사업본부</span></h2><p>광고 규격별 자동 변환 + ChatGPT Images 2.0으로 한글 텍스트 직접 렌더</p></div>
+  </div>
+  <div class="topic-body">
+
+    <div class="update-banner">
+      <div class="label">🆕 2026.04.21 출시 · 게임체인저</div>
+      <h4>ChatGPT Images 2.0 · "한글 텍스트 오타" 문제 사실상 해결</h4>
+      <p>제공해 주신 디지털마케팅팀 사례에서 보고된 "ChatGPT가 한글에서 '파토치드, 힐팅, 하둥군' 등 오타 계속 발생" 문제가 4월 출시된 GPT Images 2.0에서 <strong>한국어 90%+ 정확도</strong>로 해결됐습니다. 제미나이의 "Gemini 표시 워터마크" 문제는 ChatGPT 2.0로 회피 가능. 누끼·투명 PNG 작업도 한층 안정적입니다.</p>
+    </div>
+
+    <h3 class="subhead">📂 제공된 실제 작업 사례 (디지털마케팅팀)</h3>
+    <table class="comp-table">
+      <tr><th>사례</th><th>도구</th><th>작업 내용</th><th>발생 문제</th><th>해결책 (2026.06 기준)</th></tr>
+      <tr><td>사례 1</td><td>ChatGPT</td><td>250x250px 비율 배너</td><td>한글 오타 (파토치드, 힐팅, 하둥군)</td><td><strong>GPT Images 2.0 → 한글 90%+ 정확</strong></td></tr>
+      <tr><td>사례 2</td><td>제미나이</td><td>250x250px 비율 배너</td><td>'Gemini' 워터마크 삭제 어려움</td><td>유료 Gemini Pro 사용 또는 <strong>GPT 2.0 사용</strong></td></tr>
+      <tr><td>사례 3</td><td>제미나이</td><td>텍스트 누끼 + 투명 PNG</td><td>배경 투명 처리 안 됨</td><td><strong>remove.bg / Adobe Express 무료</strong></td></tr>
+    </table>
+
+    <h3 class="subhead">📐 광고 규격 표준 (한국 디지털 광고 규격)</h3>
+    
+    <table class="comp-table">
+      <tr><th>규격명</th><th>크기 (px)</th><th>사용처</th><th>비율</th></tr>
+      <tr><td><strong>스퀘어</strong></td><td>250 × 250</td><td>웹 인라인·인스타 피드</td><td>1:1</td></tr>
+      <tr><td><strong>리더보드</strong></td><td>728 × 90</td><td>웹 상단 배너</td><td>8:1</td></tr>
+      <tr><td><strong>모바일 배너</strong></td><td>320 × 50 / 320 × 100</td><td>모바일 웹·앱</td><td>6.4:1 / 3.2:1</td></tr>
+      <tr><td><strong>스카이스크래퍼</strong></td><td>160 × 600 / 300 × 600</td><td>웹 사이드바</td><td>1:3.75 / 1:2</td></tr>
+      <tr><td><strong>인스타 스토리</strong></td><td>1080 × 1920</td><td>인스타 스토리·릴스</td><td>9:16</td></tr>
+      <tr><td><strong>유튜브 썸네일</strong></td><td>1280 × 720</td><td>유튜브 영상</td><td>16:9</td></tr>
+      <tr><td><strong>지면 광고 (1단)</strong></td><td>전5단 × 1단 = 가로×세로 다양</td><td>한국일보 신문 지면</td><td>맞춤</td></tr>
+    </table>
+
+    <div class="tool-links">
+      <a href="https://chatgpt.com" target="_blank" class="tool-link gpt">ChatGPT Images 2.0 ↗</a>
+      <a href="https://gemini.google.com" target="_blank" class="tool-link gemini">Gemini ↗</a>
+      <a href="https://canva.com" target="_blank" class="tool-link canva">Canva ↗</a>
+      <a href="https://www.remove.bg/" target="_blank" class="tool-link gpts">Remove.bg ↗</a>
+    </div>
+
+    <h3 class="subhead">🛠️ 워크플로우: 1개 시안 → 6개 규격 자동 변환</h3>
+    
+    <div class="workflow">
+      <div class="step"><span class="step-num" style="background:var(--amber)">1</span><div class="step-title">마스터 시안 생성</div><div class="step-desc">GPT 2.0으로 1024x1024 마스터 1개<br>한글 텍스트 직접 렌더</div></div>
+      <div class="step"><span class="step-num" style="background:var(--amber)">2</span><div class="step-title">규격별 재구성</div><div class="step-desc">GPT 2.0에 "동일 디자인 720x90 변환" 요청<br>요소 재배치</div></div>
+      <div class="step"><span class="step-num" style="background:var(--amber)">3</span><div class="step-title">누끼·투명 처리</div><div class="step-desc">remove.bg에서 배경 제거<br>PNG 투명 익스포트</div></div>
+      <div class="step"><span class="step-num" style="background:var(--amber)">4</span><div class="step-title">Canva 최종 마감</div><div class="step-desc">한국일보 로고·CTA 정확 배치<br>각 규격별 PNG 익스포트</div></div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT Images 2.0</span><span class="prompt-title">250x250 정사각형 배너 (한글 텍스트 직접)</span></div>
+      <div class="prompt-body">한국일보 디지털 배너를 만들어 주세요.
+
+[규격]
+- 크기: 250 × 250 픽셀 (정사각형)
+- 비율: 1:1
+- 용도: 웹 인라인 배너
+
+[배너 내용]
+- 메인 카피: "한국일보 70년"
+- 서브 카피: "변하지 않는 신뢰"
+- CTA: "구독하기 →"
+- 한국일보 로고는 우측 하단
+
+[디자인]
+- 색상: 한국일보 브랜드 컬러 (남색 #1A1A2E + 흰색 + 포인트 청록)
+- 폰트: 굵은 고딕체 (한글), Pretendard 느낌
+- 배경: 미니멀한 그라데이션 또는 단색
+- 텍스트는 모두 한글로 정확히 렌더링
+
+[필수]
+- "한국일보 70년" 한글 텍스트가 깨지지 않게
+- 한국일보 워터마크나 다른 브랜드 표시 없이
+- 인쇄 가능한 깔끔한 PNG로 출력
+
+마지막으로 디자인 의도 한 줄 설명도 추가해 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT Images 2.0</span><span class="prompt-title">1개 시안 → 6개 규격 일괄 변환</span></div>
+      <div class="prompt-body">방금 만든 한국일보 70년 배너를 아래 6개 광고 규격으로 변환해 주세요.
+
+[기본 디자인 유지 사항]
+- 색상 팔레트 동일 (남색 + 흰색 + 청록)
+- "한국일보 70년" 메인 카피 동일
+- 한국일보 로고 위치만 규격별 최적화
+
+[6개 규격]
+1. 250 × 250 (스퀘어, 웹 인라인)
+2. 728 × 90 (리더보드, 웹 상단)
+3. 320 × 50 (모바일 배너)
+4. 300 × 600 (스카이스크래퍼, 사이드)
+5. 1080 × 1920 (인스타 스토리, 9:16)
+6. 1280 × 720 (유튜브 썸네일, 16:9)
+
+[규격별 조정 사항]
+- 가로 긴 규격 (728x90, 320x50): 텍스트를 한 줄로
+- 세로 긴 규격 (300x600, 1080x1920): 메인 카피 크게, 서브 카피 추가
+- 정사각형: 균형감 있게
+- 16:9: 좌측에 텍스트, 우측에 시각 요소
+
+각 시안에 디자인 변경 이유 한 줄씩 함께 출력해 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">✂️ 누끼 작업 (배경 제거 + 투명 PNG)</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">제공된 사례 3 (제미나이 누끼 실패)의 해결책 · 전용 도구를 사용하는 것이 가장 안정적입니다.</p>
+
+    <table class="comp-table">
+      <tr><th>방법</th><th>난이도</th><th>품질</th><th>비고</th></tr>
+      <tr><td><strong>① remove.bg</strong></td><td>⭐ 클릭 1회</td><td>⭐⭐⭐⭐⭐</td><td>가장 안정적. 무료 50회/월, 결제 무제한</td></tr>
+      <tr><td><strong>② Adobe Express (무료)</strong></td><td>⭐⭐ 가입 필요</td><td>⭐⭐⭐⭐⭐</td><td>Adobe ID로 무료 사용. 한 번에 배경 제거</td></tr>
+      <tr><td><strong>③ Canva 배경 제거 (Pro)</strong></td><td>⭐⭐ 유료</td><td>⭐⭐⭐⭐</td><td>이미 Canva Pro 사용 중이면 클릭 1회</td></tr>
+      <tr><td><strong>④ Photoshop AI 선택</strong></td><td>⭐⭐⭐ 중급</td><td>⭐⭐⭐⭐⭐</td><td>가장 정밀하지만 시간 오래 걸림</td></tr>
+      <tr><td>⑤ ChatGPT/Gemini 직접 누끼</td><td>·</td><td>⭐⭐</td><td><strong>비추천</strong>: 사례 3처럼 투명 처리 실패 잦음</td></tr>
+    </table>
+
+    <h3 class="subhead">📐 지면 광고 변환 (디지털 → 인쇄)</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">디지털 배너를 신문 지면 광고로 변환할 때 주의사항 · 색상 모드와 해상도가 가장 큰 차이입니다.</p>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge claude">Claude / ChatGPT</span><span class="prompt-title">디지털 배너 → 신문 지면 광고 변환 체크리스트</span></div>
+      <div class="prompt-body">방금 만든 디지털 배너를 한국일보 신문 지면 광고로 사용할 수 있도록 변환 체크리스트를 작성해 주세요.
+
+[지면 광고 규격]
+- 한국일보 5단 광고 / 7단 광고 / 전면 광고
+- 가로 단수 × 세로 단수 좌표 시스템
+
+[변환 시 점검 사항]
+1. 색상 모드: RGB → CMYK 변환 필요
+   - RGB 청록 #06B6D4 → CMYK 변환 시 색상 차이 있음
+   - 한국일보 브랜드 컬러 CMYK 값 확인
+
+2. 해상도
+   - 디지털: 72 dpi (또는 96)
+   - 인쇄: 300 dpi 이상 필수
+
+3. 폰트
+   - 디지털: 작은 글씨 OK
+   - 인쇄: 9pt 이상 권장 (5단 광고 기준)
+
+4. 안전 영역 (Safety Margin)
+   - 잘림 방지 마진 3mm 이상
+
+5. 신문 인쇄 특성
+   - 비코팅 신문지 → 색 채도 감소
+   - 어두운 배경에 흰 글씨 = 가독성 떨어질 수 있음
+
+6. 파일 포맷
+   - PDF/X-1a 또는 고해상 TIFF (300 dpi CMYK)
+
+위 체크리스트를 표로 정리하고, 각 항목별 인쇄소에 전달할 표준 사양을 명시해 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h4>⚠️ 도구별 한계 (2026.06 기준)</h4>
+        <ul>
+          <li><strong>GPT 2.0:</strong> 긴 한글 30자+는 일부 깨질 수 있음. 핵심 키워드 1-3단어 위주</li>
+          <li><strong>Gemini 워터마크:</strong> Pro 유료 사용 또는 ChatGPT로 회피</li>
+          <li><strong>누끼 작업:</strong> AI 채팅 도구로는 안정적 투명 PNG 어려움</li>
+          <li><strong>지면 광고:</strong> RGB→CMYK 변환 시 색상 차이 → 인쇄소 사전 협의</li>
+        </ul>
+      </div>
+      <div class="future-box">
+        <h4>🚀 디지털마케팅팀 표준 워크플로우</h4>
+        <ul>
+          <li>"규격 변환 GPTs" 사내 운영 (6대 규격 자동)</li>
+          <li>광고주별 브랜드 컬러·로고 가이드 라이브러리</li>
+          <li>지면→디지털 동시 출고 표준 매뉴얼</li>
+          <li>광고 효과 측정 (CTR, 노출 수) 자동 리포트</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- 주제 04: 이력서·자소서 검토 -->
+<!-- ============================================ -->
+<div class="topic" id="topic4">
+  <div class="topic-header" style="background:var(--purple)">
+    <div class="num">04</div>
+    <div><h2>채용 이력서·자소서 AI 검토 <span class="dept-badge">경영기획실</span></h2><p>이력서 분석 + 자소서 검증 + 면접 질문 생성 통합 워크플로우</p></div>
+  </div>
+  <div class="topic-body">
+
+    <div class="sample-card" style="background:linear-gradient(135deg,#7C3AED,#6366F1)">
+      <div class="icon">📄</div>
+      <div class="info">
+        <h4>실습 샘플 (개인정보 이슈 없는 가상 데이터 3종)</h4>
+        <p>실제 한국일보 지원자 자료 대신 가상의 이력서·자소서 3건을 미리 작성했습니다. ① 신입 기자직 (사회부) ② 경력직 디지털 PD ③ 신입 광고기획 · 워크숍 중 실습용으로 활용하세요.</p>
+      </div>
+      <a href="./samples/04_resume_samples.md" class="btn" download>샘플 다운로드 →</a>
+    </div>
+
+    <h3 class="subhead">🔒 가장 먼저: 개인정보 보호 원칙</h3>
+    
+    <table class="comp-table">
+      <tr><th>구분</th><th>안전</th><th>주의</th><th>금지</th></tr>
+      <tr><td>가상 샘플</td><td>✅ 무료 ChatGPT·Claude 사용 가능</td><td>·</td><td>·</td></tr>
+      <tr><td>실제 지원자 자료</td><td><strong>ChatGPT Team/Enterprise</strong><br><strong>Claude Team/Enterprise</strong><br>(학습 옵트아웃)</td><td>익명화 후 무료 버전</td><td>❌ 무료 ChatGPT/Claude 그대로<br>❌ 비공식 외부 AI 서비스</td></tr>
+      <tr><td>지원자 동의</td><td>AI 활용 사실 사전 고지</td><td>·</td><td>·</td></tr>
+    </table>
+
+    <h3 class="subhead">🛠️ 3단계 통합 워크플로우</h3>
+
+    <div class="workflow">
+      <div class="step"><span class="step-num" style="background:var(--purple)">1</span><div class="step-title">1차 스크리닝</div><div class="step-desc">N명 이력서 동시 분석<br>직무 적합·정량 성과 점수</div></div>
+      <div class="step"><span class="step-num" style="background:var(--purple)">2</span><div class="step-title">자소서 검증</div><div class="step-desc">사실관계·일관성 점검<br>AI 작성 가능성 평가</div></div>
+      <div class="step"><span class="step-num" style="background:var(--purple)">3</span><div class="step-title">면접 질문 생성</div><div class="step-desc">직무·인성·검증 3트랙<br>좋은 답변 기준 포함</div></div>
+      <div class="step"><span class="step-num" style="background:var(--purple)">4</span><div class="step-title">통합 보고서</div><div class="step-desc">채용 검토 보고서 자동<br>임원 보고용 1페이지 요약</div></div>
+    </div>
+
+    <h3 class="subhead">📝 실습 ① · 이력서 1차 스크리닝 (3명 동시)</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge claude">Claude (긴 문서 처리 우수)</span><span class="prompt-title">이력서 N명 일괄 1차 스크리닝</span></div>
+      <div class="prompt-body">첨부된 N명의 지원자 이력서를 다음 기준으로 1차 스크리닝해 주세요.
+
+평가 기준 (1-5점 척도):
+1. 지원 직무와의 적합성 (Job Fit)
+2. 정량 성과 (수치로 입증된 결과물)
+3. 스토리텔링 일관성 (지원동기-경력-포부 연결)
+4. 한국일보 핵심가치 부합도 (사회적 책임·신뢰·저널리즘)
+5. 우려 포인트 (경력 공백·이직 빈도·일관성 부족 등)
+
+출력 형식:
+| 지원자 | 직무적합 | 정량성과 | 스토리텔링 | 가치부합 | 우려점 | 종합점수 | 면접 추천 |
+
+추가로 각 지원자별로:
+- 면접에서 반드시 확인해야 할 질문 5개
+- 레퍼런스 체크가 필요한 항목
+- 입사 후 6개월 핵심 역할
+
+마지막으로:
+- 채용 추천 우선순위 (1, 2, 3순위 또는 "전원 면접" / "재공고")
+- 한 페이지 요약 (임원 보고용)<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">🔍 실습 ② · 자소서 검증 (사실관계 + 일관성 + AI 작성 가능성)</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge claude">Claude</span><span class="prompt-title">자소서 검증 (3단계 평가)</span></div>
+      <div class="prompt-body">[지원자명]의 자기소개서를 다음 관점에서 검증해 주세요.
+
+【1단계 · 사실관계 검증 (Verifiability)】
+- 검증 가능한 주장(수치·수상·학력·경력) 모두 추출
+- 각 주장에 대해 면접에서 확인할 구체적 질문 작성
+- 검증 가능성: 매우높음·높음·중간·낮음 4단계
+
+【2단계 · 일관성 검증 (Consistency)】
+- 이력서와 자소서 사이 모순 확인 (시간선·인물·수치)
+- 같은 자소서 내 자기모순 확인 (앞 부분 vs 뒷부분)
+- Q1과 Q2 사이 톤·가치관 차이 확인
+
+【3단계 · AI 작성 가능성 평가 (Authenticity)】
+다음 지표로 판단:
+- 어휘 다양성 (단조로움 점수)
+- 개인 경험 구체성 (디테일 수준)
+- 클리셰 표현 빈도 ("열정", "도전", "성장" 등 남용)
+- 문장 구조 패턴 (AI는 문장 길이가 균일한 경향)
+- 한국 사회·문화 맥락의 자연스러움
+- AI 작성 가능성: 매우낮음(10%↓)·낮음·중간·높음·매우높음(80%↑)
+
+【종합 의견】
+- 면접 통과 권장 여부 (강력추천·추천·중립·보류·비추)
+- 면접에서 집중 검증할 5가지 보완 질문
+- 자소서에서 가장 인상적인 문장 3개와 그 이유
+
+엄격하되 균형 잡힌 톤으로 평가해 주세요.<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">💬 실습 ③ · 면접 질문 자동 생성 (3트랙 22개)</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge gpt">ChatGPT / Claude</span><span class="prompt-title">면접 질문 세트 (1차·2차·심층 22개)</span></div>
+      <div class="prompt-body">[지원자명]의 이력서·자소서를 기반으로 다음 면접 질문 세트를 만들어 주세요.
+
+【1차 면접 · 직무 역량 검증】 10개 질문
+- 이력서 정량 성과 검증 질문 3개
+  (예: "X 프로젝트의 매출 4억 달성이 어떤 의미였나요?")
+- 직무 시나리오 기반 질문 4개
+  (예: "광고주가 갑자기 협찬 철회를 통보하면?")
+- 한국일보 매체 이해도 질문 3개
+  (예: "한국일보의 최근 6개월 화제 기획은?")
+
+【2차 면접 · 인성·조직 적합도】 7개 질문
+- 가치관 및 동기 질문 2개
+- 갈등 해결·협업 경험 질문 3개
+- 한국일보 5년 계획 검증 질문 2개
+
+【심층 검증 질문】 5개 (위험요소 점검)
+- 자소서 모순점 검증
+- 단기/장기 경력 공백 확인
+- 이직 사유 검증 (경력직)
+- 레퍼런스 동의 여부
+- 연봉·복지 기대치
+
+각 질문마다:
+- 좋은 답변의 기준 (한 줄)
+- 우려스러운 답변 패턴 (한 줄)
+- 후속 꼬리질문 1개
+
+출력: 면접관용 1페이지 체크리스트 형태<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <h3 class="subhead">📊 실습 ④ · 통합 채용 검토 보고서 (임원 보고용)</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header"><span class="prompt-badge claude">Claude</span><span class="prompt-title">N명 지원자 통합 검토 보고서</span></div>
+      <div class="prompt-body">위 N명 지원자에 대한 통합 채용 검토 보고서를 작성해 주세요.
+
+【보고서 구조】
+1. Executive Summary (3줄)
+   - 채용 풀 전반 평가
+   - 핵심 후보 1-2명
+   - 권장 다음 단계
+
+2. 채용 풀 개요
+   - 지원자 N명의 공통점·차이점
+   - 직무 적합도 분포 (그래프 요약)
+   - 약점·강점 패턴
+
+3. 지원자별 1페이지 요약
+   - 이력 핵심 (3줄)
+   - 강점 (3개)
+   - 우려점 (3개)
+   - 면접 권장 (Y/N + 이유)
+
+4. 채용 우선순위 매트릭스
+   - X축: 직무 적합도 / Y축: 즉시 투입 가능성
+   - 각 지원자 위치 시각화 (좌표 + 이름)
+
+5. 면접관용 체크리스트
+   - 1차 면접용 핵심 질문 (지원자별 3개)
+   - 2차 면접용 핵심 질문 (지원자별 2개)
+
+6. 입사 후 온보딩 권고
+   - 입사 첫 1개월 학습 항목
+   - 멘토 매칭 권고
+   - 첫 프로젝트 추천
+
+[톤·형식]
+- 한국일보 사보 양식
+- 객관적·균형 잡힌 톤
+- 정량 데이터 위주
+- 임원 회의 자료로 즉시 활용 가능한 수준<button class="copy-btn" onclick="copyPrompt(this)">복사</button></div>
+    </div>
+
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h4>⚠️ 법·윤리 고려사항</h4>
+        <ul>
+          <li><strong>AI는 보조 도구:</strong> 최종 결정은 반드시 사람</li>
+          <li><strong>편향 점검:</strong> 학벌·성별·지역 등 보호변수 차별 결과 확인</li>
+          <li><strong>지원자 고지:</strong> AI 활용 사실 채용 공고에 명시 권장</li>
+          <li><strong>개인정보 보호법:</strong> 자동화 처리 거부권 안내</li>
+          <li><strong>레퍼런스 동의:</strong> AI 분석과 별개로 사전 동의 절차</li>
+        </ul>
+      </div>
+      <div class="future-box">
+        <h4>🚀 인사총무팀 자체 운영 방향</h4>
+        <ul>
+          <li>채용 검토 GPTs (직무별 5종 라이브러리)</li>
+          <li>한국일보 인재상 학습 시킨 전용 GPTs</li>
+          <li>면접 후 결과 데이터 누적 → 평가 정확도 향상</li>
+          <li>지원자 답변 후 즉석 꼬리질문 추천 봇</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 주제 05 : 특파원 체제비 물가 확인 (cyan) ============================ -->
+<div class="topic" id="topic-05">
+  <div class="topic-header" style="background:linear-gradient(135deg,#0E7490,#0891B2)">
+    <div class="num">05</div>
+    <div>
+      <span class="dept-badge" style="background:rgba(255,255,255,.2);color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px">경영기획실</span>
+      <h2 style="margin-top:6px">특파원 체제비 물가 확인 자동화</h2>
+      <p>워싱턴/실리콘밸리/도쿄/베이징/하노이/베를린 6개 도시 + 환율 동향 + 타사 비교</p>
+    </div>
+  </div>
+  <div class="topic-body">
+
+    <h3 class="block-title">📊 현재 작업 vs AI 자동화 후</h3>
+    <div class="compare-grid">
+      <div class="compare-box old">
+        <div class="compare-label">❌ AS-IS (현재)</div>
+        <ul>
+          <li>Numbeo, IMF, World Bank 사이트 직접 방문</li>
+          <li>6개 도시 × 5개 지표 = 30개 데이터 수동 검색</li>
+          <li>환율은 한국은행/네이버 별도 조회</li>
+          <li>타사 비교는 채용공고/IR 자료 검색 1~2일</li>
+          <li>엑셀 셀 하나하나 수기 입력</li>
+          <li><strong style="color:var(--red)">전체 소요: 2~3일</strong></li>
+        </ul>
+      </div>
+      <div class="compare-box new">
+        <div class="compare-label">✅ TO-BE (AI 자동화)</div>
+        <ul>
+          <li>Perplexity Deep Research로 6개 도시 일괄 조사</li>
+          <li>ChatGPT가 5가지 지표 동시 추출</li>
+          <li>환율 API 또는 ChatGPT 웹 검색 자동</li>
+          <li>Claude가 타사 처우 패턴 분석</li>
+          <li>엑셀 자동 채우기 (Python 또는 Code Interpreter)</li>
+          <li><strong style="color:var(--green)">전체 소요: 2~3시간 (10~20배 단축)</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="block-title">🛠 4가지 데이터 소스 + 적합한 AI 도구</h3>
+    <div class="source-grid">
+      <div class="source-card">
+        <div class="source-flag">🏠</div>
+        <div class="source-name">Numbeo</div>
+        <div class="source-use">생계비·임차료·외식비</div>
+        <div class="source-tool">▶ Perplexity (실시간 크롤링)</div>
+        <div class="source-url">numbeo.com/cost-of-living/</div>
+      </div>
+      <div class="source-card">
+        <div class="source-flag">📈</div>
+        <div class="source-name">IMF WEO</div>
+        <div class="source-use">소비자물가·GDP 디플레이터</div>
+        <div class="source-tool">▶ ChatGPT (DB 학습됨)</div>
+        <div class="source-url">imf.org/en/Publications/WEO</div>
+      </div>
+      <div class="source-card">
+        <div class="source-flag">🍔</div>
+        <div class="source-name">The Economist</div>
+        <div class="source-use">빅맥지수 (구매력 비교)</div>
+        <div class="source-tool">▶ ChatGPT 웹 검색</div>
+        <div class="source-url">economist.com/big-mac-index</div>
+      </div>
+      <div class="source-card">
+        <div class="source-flag">💰</div>
+        <div class="source-name">World Bank</div>
+        <div class="source-use">구매력 평가지수 (PPP)</div>
+        <div class="source-tool">▶ Claude (장기 분석)</div>
+        <div class="source-url">data.worldbank.org/PPP</div>
+      </div>
+    </div>
+
+    <h3 class="block-title">⚡ 워크플로우 (4단계)</h3>
+    <div class="workflow">
+      <div class="step">
+        <span class="step-num" style="background:var(--cyan)">1</span>
+        <div class="step-title">데이터 일괄 조사</div>
+        <div class="step-desc">Perplexity Deep Research<br>6개 도시 동시 조회</div>
+      </div>
+      <div class="step">
+        <span class="step-num" style="background:var(--cyan)">2</span>
+        <div class="step-title">5개 지표 추출</div>
+        <div class="step-desc">ChatGPT가 5개 항목별<br>표 형태로 정리</div>
+      </div>
+      <div class="step">
+        <span class="step-num" style="background:var(--cyan)">3</span>
+        <div class="step-title">엑셀 자동 채우기</div>
+        <div class="step-desc">Code Interpreter로<br>기존 양식 자동 입력</div>
+      </div>
+      <div class="step">
+        <span class="step-num" style="background:var(--cyan)">4</span>
+        <div class="step-title">결재 보고서 작성</div>
+        <div class="step-desc">Claude가 분석 결론<br>+ 인상 권고안 도출</div>
+      </div>
+    </div>
+
+    <h3 class="block-title">🎯 실습 프롬프트 (복사해서 바로 사용)</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header">
+        <span class="prompt-badge gemini" style="background:#CFFAFE;color:#0E7490">PERPLEXITY DEEP RESEARCH</span>
+        <span class="prompt-title">[Step 1] 6개 도시 임차료 일괄 조사</span>
+      </div>
+      <div class="prompt-body" onclick="copyPrompt(this)">[조사 대상]
+6개 도시의 4인 가족 기준 임차료 (3BR 아파트, 시내/외곽 평균)
+- 워싱턴 DC (USD)
+- 실리콘밸리, 캘리포니아 (USD)
+- 도쿄, 일본 (JPY)
+- 베이징, 중국 (CNY)
+- 하노이, 베트남 (USD)
+- 베를린, 독일 (EUR)
+
+[조사 기간]
+2023년, 2024년, 2025년 (3년)
+
+[필요 데이터]
+1. 각 연도 평균 월 임차료 (현지 통화)
+2. 전년 대비 인상률 (%)
+3. 3년 평균 인상률
+
+[출처 우선순위]
+1차: Numbeo Cost of Living
+2차: 현지 부동산 사이트 (Zillow, SUUMO, Lianjia, Batdongsan, ImmoScout24)
+3차: 한국 외교부 공관 정보
+
+[출력 형식]
+- 표 형식 (도시 × 연도)
+- 출처 URL을 각 데이터마다 표기
+- 환율 변동 영향 별도 명시
+        <button class="copy-btn" type="button">복사</button>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header">
+        <span class="prompt-badge claude">CHATGPT (웹 검색 ON)</span>
+        <span class="prompt-title">[Step 2] 5개 경제지표 동시 추출</span>
+      </div>
+      <div class="prompt-body" onclick="copyPrompt(this)">다음 7개 도시의 5개 경제지표를 표로 만들어줘.
+도시: 서울, 워싱턴 DC, 실리콘밸리, 도쿄, 베이징, 베를린, 하노이
+
+지표:
+(a) 소비자물가지수 인상률 2025 (출처: IMF WEO)
+(b) GDP 디플레이터 인상률 2025 (출처: IMF WEO)
+(c) 빅맥 가격 2025 (현지 통화) (출처: The Economist Big Mac Index)
+(d) 구매력 평가지수 (서울=100 기준) (출처: World Bank PPP)
+(e) 4인 가족 월 생계비 KRW 환산 (출처: Numbeo Family of 4)
+
+[작성 규칙]
+- 각 셀에 데이터 + 출처 URL 표기
+- 환율은 2025년 평균 적용 (USD/KRW 1,395 / JPY/KRW 9.32 / CNY/KRW 193.4 / EUR/KRW 1,510)
+- 데이터가 불확실하면 "추정치" 라벨 명시
+- 마지막에 종합 분석 5줄 추가
+        <button class="copy-btn" type="button">복사</button>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header">
+        <span class="prompt-badge python">CHATGPT CODE INTERPRETER</span>
+        <span class="prompt-title">[Step 3] 엑셀 양식 자동 채우기</span>
+      </div>
+      <div class="prompt-body" onclick="copyPrompt(this)">[첨부 파일: 05_correspondent_cost_empty_template.xlsx]
+
+위 엑셀은 우리 회사 특파원 처우 검토용 양식이야.
+- 첫 번째 표 (임차료): 6개 도시 × 3년 (2023~2025) + 인상률
+- 두 번째 표 (경제지표): 5개 지표 × 7개 도시 (서울 포함)
+
+내가 아래 데이터를 줄 테니, 양식의 정확한 위치에 채워 넣고
+완성된 엑셀 파일을 다운로드 가능하게 만들어줘.
+
+[임차료 데이터]
+워싱턴: 2023=$3,200 / 2024=$3,450(+7.8%) / 2025=$3,680(+6.7%) / 평균 +7.25%
+실리콘밸리: 2023=$4,100 / 2024=$4,350(+6.1%) / 2025=$4,580(+5.3%) / 평균 +5.7%
+도쿄: 2023=¥380,000 / 2024=¥405,000(+6.6%) / 2025=¥422,000(+4.2%) / 평균 +5.4%
+베이징: 2023=¥22,000 / 2024=¥23,100(+5.0%) / 2025=¥24,200(+4.8%) / 평균 +4.9%
+하노이: 2023=$1,800 / 2024=$1,950(+8.3%) / 2025=$2,100(+7.7%) / 평균 +8.0%
+베를린: 2023=€1,900 / 2024=€2,050(+7.9%) / 2025=€2,180(+6.3%) / 평균 +7.1%
+
+[경제지표는 위 ChatGPT 출력 결과 그대로 복붙]
+
+[추가 요구]
+- 셀 서식: % 표시, 천단위 콤마, 가운데 정렬
+- 한국일보 컬럼은 옅은 노란색으로 강조
+- 변경된 셀은 파란색으로 표시 (수정 추적용)
+- 우측에 적용 환율 표 추가
+        <button class="copy-btn" type="button">복사</button>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header">
+        <span class="prompt-badge claude">CLAUDE</span>
+        <span class="prompt-title">[Step 4] 결재 보고서 자동 작성</span>
+      </div>
+      <div class="prompt-body" onclick="copyPrompt(this)">[첨부: 위에서 완성된 엑셀 파일]
+
+이 데이터를 바탕으로 임원 결재용 보고서를 작성해줘.
+
+[보고서 구조]
+1. 제목: "2026년 특파원 처우 조정 검토안"
+2. Executive Summary (5줄)
+3. 분석 결과
+   - 도시별 임차료 인상률 동향
+   - 경제지표 종합 비교
+   - 환율 변동 영향
+4. 타사 비교 시사점
+5. 조정 권고안
+   - 도시별 인상률 차등 적용
+   - 시행 시기 제안
+   - 예산 영향 (인당, 연간)
+6. 리스크와 대응
+   - 환율 헤지 방안
+   - 임차료 추가 인상 시나리오
+
+[작성 톤]
+- 간결한 임원 보고서 톤 (서술형 금지)
+- 핵심은 굵게
+- 수치는 표로
+- 결론은 한 줄로 명확히
+
+[분량] A4 2~3페이지
+        <button class="copy-btn" type="button">복사</button>
+      </div>
+    </div>
+
+    <h3 class="block-title">💡 추가 활용 - 환율 자동 트래킹 + 알림</h3>
+    <div class="info-card">
+      <div class="info-title">📌 매일 자동 환율 체크 → Slack 알림</div>
+      <ul style="font-size:13px;line-height:1.7;padding-left:20px;margin-top:8px">
+        <li><strong>방법 1 (코딩 X):</strong> ChatGPT Tasks 기능으로 매일 오전 9시 환율 체크 자동화</li>
+        <li><strong>방법 2 (간단):</strong> Google 알리미 + IFTTT로 환율 1% 변동 시 메일</li>
+        <li><strong>방법 3 (고급):</strong> Python + ExchangeRate API + Slack Webhook 연동</li>
+        <li><strong>기대 효과:</strong> 환율 급변동 시 특파원 송금 타이밍 최적화 → 연간 수백만원 절감 가능</li>
+      </ul>
+    </div>
+
+    <h3 class="block-title">📥 실습 파일 다운로드</h3>
+    <div class="download-row">
+      <div class="download-card" style="border-color:var(--cyan)">
+        <div class="download-icon">📊</div>
+        <div class="download-info">
+          <div class="download-title">빈 양식 (원본)</div>
+          <div class="download-sub">실습 시작용 - 직접 채워보기</div>
+        </div>
+        <a href="samples/05_correspondent_cost_empty_template.xlsx" download class="download-btn" style="background:var(--cyan)">다운로드</a>
+      </div>
+      <div class="download-card" style="border-color:var(--cyan)">
+        <div class="download-icon">✅</div>
+        <div class="download-info">
+          <div class="download-title">AI 조사 결과 예시 (3개 시트)</div>
+          <div class="download-sub">임차료 / 경제지표 / 타사 비교 + 갭 분석</div>
+        </div>
+        <a href="samples/05_correspondent_AI_research_result.xlsx" download class="download-btn" style="background:var(--cyan)">다운로드</a>
+      </div>
+    </div>
+
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h4>⚠ 한계와 주의</h4>
+        <ul>
+          <li>Numbeo는 사용자 입력 기반 → 표본 편향 가능</li>
+          <li>현지 부동산 사이트는 언어 장벽 (현지어 검색이 더 정확)</li>
+          <li>IMF/World Bank는 1년 시차 (실시간 X)</li>
+          <li>1차 자료 직접 검증 단계 절대 생략 금지</li>
+          <li>최종 결재 전 현지 공관·특파원 본인 확인 필수</li>
+        </ul>
+      </div>
+      <div class="future-box">
+        <h4>🚀 향후 시스템화</h4>
+        <ul>
+          <li>매월 자동 데이터 갱신 (Python 스크립트 + Slack 알림)</li>
+          <li>특파원 도시 추가 시 양식 자동 확장</li>
+          <li>환율 헤지 시뮬레이터 (시나리오별 예산 영향)</li>
+          <li>현지 공관 연계 1차 자료 자동 수집 봇</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 주제 06 : 전화번호 안내 페이지 (green) ============================ -->
+<div class="topic" id="topic-06">
+  <div class="topic-header" style="background:linear-gradient(135deg,#047857,#059669)">
+    <div class="num">06</div>
+    <div>
+      <span class="dept-badge" style="background:rgba(255,255,255,.2);color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px">독자마케팅국</span>
+      <h2 style="margin-top:6px">부서별 전화번호 자동 안내 페이지</h2>
+      <p>구독 문의·광고 문의·고객 응대 → 정확한 부서로 한 번에 연결</p>
+    </div>
+  </div>
+  <div class="topic-body">
+
+    <h3 class="block-title">🎯 페이지 형태로 만들면 좋은 이유</h3>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">1</div>
+        <div class="why-title">검색 가능</div>
+        <div class="why-desc">"광고" 검색하면 광고사업본부 산하 전체 표시</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">2</div>
+        <div class="why-title">한 번에 전화</div>
+        <div class="why-desc">모바일에서 번호 누르면 바로 통화 연결</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">3</div>
+        <div class="why-title">갱신 쉬움</div>
+        <div class="why-desc">엑셀만 수정하면 페이지 자동 갱신</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">4</div>
+        <div class="why-title">사내 공유</div>
+        <div class="why-desc">인트라넷 등록 → 전 직원이 즐겨찾기</div>
+      </div>
+    </div>
+
+    <h3 class="block-title">📥 실습 결과물 (완성본 미리보기)</h3>
+    <div class="preview-card">
+      <div class="preview-info">
+        <div class="preview-title">🌐 한국일보 부서별 전화번호 안내 페이지</div>
+        <div class="preview-features">
+          <span class="feature-tag">🔍 실시간 검색</span>
+          <span class="feature-tag">📂 카테고리 필터</span>
+          <span class="feature-tag">📱 원클릭 전화</span>
+          <span class="feature-tag">📋 번호 복사</span>
+          <span class="feature-tag">📊 7개 본부 · 43개 부서</span>
+        </div>
+      </div>
+      <div class="preview-actions">
+        <a href="samples/06_phonebook.html" target="_blank" class="preview-btn primary">미리보기 ↗</a>
+        <a href="samples/06_phonebook.html" download class="preview-btn secondary">HTML 다운로드</a>
+        <a href="samples/06_phonebook_data.json" download class="preview-btn secondary">JSON 다운로드</a>
+      </div>
+    </div>
+
+    <h3 class="block-title">⚡ 구축 단계 (4단계)</h3>
+    <div class="workflow">
+      <div class="step">
+        <span class="step-num" style="background:var(--green)">1</span>
+        <div class="step-title">엑셀 정리</div>
+        <div class="step-desc">부서·카테고리·번호<br>표 형태 정리</div>
+      </div>
+      <div class="step">
+        <span class="step-num" style="background:var(--green)">2</span>
+        <div class="step-title">JSON 변환</div>
+        <div class="step-desc">ChatGPT가 자동으로<br>JSON 데이터 생성</div>
+      </div>
+      <div class="step">
+        <span class="step-num" style="background:var(--green)">3</span>
+        <div class="step-title">HTML 페이지</div>
+        <div class="step-desc">Claude가 검색·필터<br>기능 포함 HTML 생성</div>
+      </div>
+      <div class="step">
+        <span class="step-num" style="background:var(--green)">4</span>
+        <div class="step-title">사내 배포</div>
+        <div class="step-desc">인트라넷 등록<br>또는 단축 URL 공유</div>
+      </div>
+    </div>
+
+    <h3 class="block-title">🎯 실습 프롬프트</h3>
+
+    <div class="prompt-block">
+      <div class="prompt-header">
+        <span class="prompt-badge gpt">CHATGPT</span>
+        <span class="prompt-title">[Step 2] 엑셀 → JSON 자동 변환</span>
+      </div>
+      <div class="prompt-body" onclick="copyPrompt(this)">[첨부: 부서별 전화번호.xlsx]
+
+위 엑셀을 JSON으로 변환해줘.
+
+[입력 컬럼]
+부서명 | 카테고리 | 전화번호 | 설명 | FAX
+
+[출력 JSON 구조]
+{
+  "categories": [
+    {
+      "id": "카테고리ID",
+      "name": "카테고리명",
+      "icon": "이모지",
+      "color": "#hex",
+      "departments": [
+        {
+          "name": "부서명",
+          "phone": "02-XXX-XXXX",
+          "fax": "선택",
+          "desc": "한 줄 설명"
+        }
+      ]
+    }
+  ]
+}
+
+[규칙]
+- 카테고리 7개: 대표/구독·독자/광고/뉴스룸/콘텐츠/경영/인사·총무
+- 각 카테고리에 어울리는 이모지 + 색상 자동 부여
+- 부서명에서 자동으로 카테고리 분류
+- 전화번호 포맷 통일 (02-XXX-XXXX)
+- 한국일보 실제 부서명 사용 (구독센터, 광고팀, 편집국 등)
+        <button class="copy-btn" type="button">복사</button>
+      </div>
+    </div>
+
+    <div class="prompt-block">
+      <div class="prompt-header">
+        <span class="prompt-badge claude">CLAUDE (또는 Claude Code)</span>
+        <span class="prompt-title">[Step 3] JSON → 검색 가능한 HTML 자동 생성</span>
+      </div>
+      <div class="prompt-body" onclick="copyPrompt(this)">[첨부: phonebook_data.json]
+
+위 JSON 데이터를 받아서 한국일보 부서별 전화번호 안내 페이지를 만들어줘.
+
+[필수 기능]
+1. 상단 검색창 - 부서명/카테고리/번호 실시간 검색
+2. 카테고리 칩 필터 - "전체/대표/구독/광고/뉴스룸/콘텐츠/경영/인사" 토글
+3. 카테고리별 카드 그리드 - 각 부서가 카드 형태
+4. 각 카드에 [전화걸기] 버튼 - tel: 링크로 모바일 즉시 통화
+5. [번호 복사] 버튼 - 클립보드 복사
+6. 검색 결과 개수 실시간 표시
+7. 모바일 반응형
+
+[디자인 요구]
+- 한국일보 시그니처 (네이비 #1A1A2E + 청록 #4ECDC4)
+- 카드 14px 둥근 모서리, 미세 그림자
+- 폰트: Noto Sans KR
+- 각 카테고리마다 좌측 컬러 바
+- 깔끔한 신문사 느낌 (광고 같지 않게)
+
+[필수 조건]
+- 단일 HTML 파일 (CSS·JS 내장)
+- 외부 의존성 최소 (Google Fonts만 허용)
+- IE11 제외, 최신 브라우저만 지원
+- 인쇄 시 깨끗하게 출력
+        <button class="copy-btn" type="button">복사</button>
+      </div>
+    </div>
+
+    <h3 class="block-title">🤖 확장 1 - 챗봇 형태로 만들기</h3>
+    <div class="info-card" style="background:var(--green-l);border-color:#A7F3D0">
+      <div class="info-title">📌 사내 GPTs "한국일보 부서 안내봇"</div>
+      <p style="font-size:13px;color:#065F46;line-height:1.7;margin-top:8px">
+        같은 JSON 데이터를 ChatGPT GPTs Knowledge에 업로드하면 챗봇으로도 만들 수 있습니다.<br>
+        <strong>"광고 협찬 어디에 문의하지?"</strong> → GPTs가 정확한 부서 + 담당자 + 번호 안내<br>
+        <strong>"구독 해지하고 싶은데"</strong> → 고객센터 번호 + 운영시간 + 해지 절차 안내<br>
+        외부 고객용은 위험하지만, <strong>사내용 GPTs</strong>는 신규 입사자 / 타부서 협업 시 매우 유용합니다.
+      </p>
+    </div>
+
+    <h3 class="block-title">🔗 확장 2 - 사내 인트라넷 연동</h3>
+    <div class="integration-grid">
+      <div class="integration-card">
+        <div class="integration-icon">🏢</div>
+        <div class="integration-title">인트라넷 메인 위젯</div>
+        <div class="integration-desc">자주 찾는 부서 TOP 5 자동 표시<br>(검색 로그 기반)</div>
+      </div>
+      <div class="integration-card">
+        <div class="integration-icon">📞</div>
+        <div class="integration-title">통화 클릭 추적</div>
+        <div class="integration-desc">어떤 부서가 가장 많이 검색되는지<br>월간 리포트 자동 생성</div>
+      </div>
+      <div class="integration-card">
+        <div class="integration-icon">🔄</div>
+        <div class="integration-title">실시간 갱신</div>
+        <div class="integration-desc">인사이동 시 엑셀만 업데이트<br>→ 페이지 자동 반영 (Google Sheets API)</div>
+      </div>
+    </div>
+
+    <div class="limit-grid">
+      <div class="limit-box">
+        <h4>⚠ 한계와 주의</h4>
+        <ul>
+          <li>본 페이지는 <strong>가상 데이터 기준</strong> - 실제 번호로 교체 필수</li>
+          <li>외부 공개용은 개인정보 마스킹 필요</li>
+          <li>인사이동 시 즉시 업데이트 체계 필요</li>
+          <li>대표 번호와 직통 번호 구분 명확히</li>
+          <li>FAX 번호는 부서별 운영 여부 확인</li>
+        </ul>
+      </div>
+      <div class="future-box">
+        <h4>🚀 향후 시스템화</h4>
+        <ul>
+          <li>사내 인트라넷 정식 등록</li>
+          <li>Google Sheets 연동 → 자동 갱신</li>
+          <li>한국일보 공식 홈페이지 "회사 안내" 페이지 적용</li>
+          <li>구독자 ARS 음성 안내와 연동 (IVR 시스템)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 종합 정리 & 로드맵 ============================ -->
+<div class="topic" id="summary" style="background:linear-gradient(135deg,#0F1B3A,#1A1A2E);color:#fff;border:none">
+  <div class="topic-header" style="background:transparent;padding-bottom:0">
+    <div class="num" style="color:#4ECDC4;opacity:1">📋</div>
+    <div>
+      <h2 style="color:#fff">6가지 한눈에 정리</h2>
+      <p style="opacity:.8">오늘부터 가능한 것 → 팀 단위 정착 → 향후 시스템화</p>
+    </div>
+  </div>
+  <div class="topic-body" style="background:transparent">
+    <div class="summary-table">
+      <div class="summary-header">
+        <div>주제</div>
+        <div>부서</div>
+        <div>오늘부터 가능</div>
+        <div>팀 단위 정착</div>
+        <div>향후 시스템화</div>
+      </div>
+      <div class="summary-row">
+        <div class="sm-topic" style="border-left:4px solid #1A56DB"><strong>01</strong> 협찬제안서</div>
+        <div class="sm-dept">광고사업본부</div>
+        <div>Word 메일머지 / Code Interpreter 1회 변환</div>
+        <div>25개 자치구 자동 변환 워크플로우 정착</div>
+        <div>제안서 GPTs + KPI 보고서 자동화</div>
+      </div>
+      <div class="summary-row">
+        <div class="sm-topic" style="border-left:4px solid #DC2626"><strong>02</strong> 비주얼 콘텐츠</div>
+        <div class="sm-dept">광고사업본부</div>
+        <div>1회 행사 → 카드뉴스 8컷 + 숏폼 + 8채널 문구</div>
+        <div>행사 콘텐츠 GPTs (8개 케이스 학습)</div>
+        <div>Canva 연동 자동 변환 + 채택률 분석</div>
+      </div>
+      <div class="summary-row">
+        <div class="sm-topic" style="border-left:4px solid #F59E0B"><strong>03</strong> 배너 소재</div>
+        <div class="sm-dept">광고사업본부</div>
+        <div>GPT Images 2.0 한글 직접 / remove.bg 누끼</div>
+        <div>1개 시안 → 6개 규격 자동 변환 정착</div>
+        <div>광고 가이드라인 학습 GPTs / Figma 연동</div>
+      </div>
+      <div class="summary-row">
+        <div class="sm-topic" style="border-left:4px solid #7C3AED"><strong>04</strong> 이력서·자소서</div>
+        <div class="sm-dept">경영기획실</div>
+        <div>Claude로 자소서 5단계 검증 + 면접 질문</div>
+        <div>채용 GPTs (가상 샘플 학습) + 평가표</div>
+        <div>지원자 답변 즉석 꼬리질문 봇</div>
+      </div>
+      <div class="summary-row">
+        <div class="sm-topic" style="border-left:4px solid #0891B2"><strong>05</strong> 특파원 체제비</div>
+        <div class="sm-dept">경영기획실</div>
+        <div>Perplexity 1회 조사 → 엑셀 자동 채우기</div>
+        <div>월간 자동 갱신 (Python + Slack 알림)</div>
+        <div>환율 헤지 시뮬레이터 + 공관 자료 자동 수집</div>
+      </div>
+      <div class="summary-row">
+        <div class="sm-topic" style="border-left:4px solid #059669"><strong>06</strong> 전화번호 안내</div>
+        <div class="sm-dept">독자마케팅국</div>
+        <div>JSON → HTML 페이지 1회 구축</div>
+        <div>인트라넷 등록 + 사내 GPTs 챗봇</div>
+        <div>Google Sheets 자동 갱신 + IVR 연동</div>
+      </div>
+    </div>
+
+    <h3 style="color:#4ECDC4;margin-top:32px;margin-bottom:16px;font-size:18px;font-weight:800">🎯 부서별 우선순위 추천</h3>
+    <div class="priority-grid">
+      <div class="priority-card">
+        <div class="priority-dept" style="color:#1A56DB">광고사업본부</div>
+        <div class="priority-num">3개</div>
+        <div class="priority-topics">주제 01 · 02 · 03</div>
+        <div class="priority-desc">제안서/콘텐츠/배너 - 일상 업무 직결. 1주차에 1개씩 정착 권장</div>
+      </div>
+      <div class="priority-card">
+        <div class="priority-dept" style="color:#7C3AED">경영기획실</div>
+        <div class="priority-num">2개</div>
+        <div class="priority-topics">주제 04 · 05</div>
+        <div class="priority-desc">채용/특파원 - 주기적 업무. 주제 05는 1개월 내 도입 효과 큼</div>
+      </div>
+      <div class="priority-card">
+        <div class="priority-dept" style="color:#059669">독자마케팅국</div>
+        <div class="priority-num">1개</div>
+        <div class="priority-topics">주제 06</div>
+        <div class="priority-desc">한 번 만들면 전사 자산. 인트라넷 정식 등록 권장</div>
+      </div>
+    </div>
+
+    <h3 style="color:#4ECDC4;margin-top:32px;margin-bottom:16px;font-size:18px;font-weight:800">📅 4단계 도입 로드맵</h3>
+    <div class="roadmap">
+      <div class="roadmap-step">
+        <div class="roadmap-time">1주차</div>
+        <div class="roadmap-title">오늘 배운 1개</div>
+        <div class="roadmap-desc">각 부서별 가장 자주 쓰는 1개 주제만 매일 시도. 실패해도 OK.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-time">1개월</div>
+        <div class="roadmap-title">팀 표준 정착</div>
+        <div class="roadmap-desc">팀별 자주 쓰는 프롬프트 3~5개 공유 문서로 정리. 신입에게도 전수.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-time">3개월</div>
+        <div class="roadmap-title">전용 GPTs 구축</div>
+        <div class="roadmap-desc">반복 패턴을 GPTs로 캡슐화. 광고 GPTs, 채용 GPTs, 특파원 GPTs 등.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-time">6개월</div>
+        <div class="roadmap-title">시스템 연동</div>
+        <div class="roadmap-desc">한국일보 CMS / 인트라넷 / Slack / Google Sheets API 자동화 단계.</div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <p class="closing-quote">"AI는 1개 시도 → 1개 정착 → 1개 시스템화의 반복이다."</p>
+      <p class="closing-author">· 오늘 6개 중 1개라도 가져가시면 성공입니다</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-left">
+      <strong style="color:#fff">한국일보 미디어경영 TF · 3차 교육</strong><br>
+      <span style="font-size:12px;opacity:.7">2026.06.09 (화) 11:00~13:00 · 와이즈타워 18층</span>
+    </div>
+    <div class="footer-right">
+      <strong style="color:#4ECDC4">김덕진 소장</strong> · ITCL IT커뮤니케이션연구소<br>
+      <span style="font-size:12px;opacity:.7">세종사이버대학교 컴퓨터AI공학과 / 서울시립대 MIS 겸임교수</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- container 닫기 -->
+
+<style>
+/* 주제 05·06용 추가 스타일 */
+.block-title{font-size:16px;font-weight:800;margin:20px 0 12px;color:var(--text);display:flex;align-items:center;gap:6px}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:700px){.compare-grid{grid-template-columns:1fr}}
+.compare-box{padding:18px;border-radius:12px;border:1px solid}
+.compare-box.old{background:var(--red-l);border-color:#FECACA}
+.compare-box.new{background:var(--green-l);border-color:#A7F3D0}
+.compare-label{font-size:12px;font-weight:800;margin-bottom:10px}
+.compare-box.old .compare-label{color:var(--red)}
+.compare-box.new .compare-label{color:var(--green)}
+.compare-box ul{padding-left:18px;font-size:12.5px;line-height:1.7}
+.compare-box.old li{color:#7F1D1D;margin-bottom:4px}
+.compare-box.new li{color:#065F46;margin-bottom:4px}
+
+.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:700px){.source-grid{grid-template-columns:1fr 1fr}}
+.source-card{background:#F0FDFA;border:1px solid #CCFBF1;border-radius:10px;padding:14px;text-align:center}
+.source-flag{font-size:24px;margin-bottom:4px}
+.source-name{font-size:14px;font-weight:800;color:#0E7490;margin-bottom:2px}
+.source-use{font-size:11px;color:var(--text2);margin-bottom:6px}
+.source-tool{font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.source-url{font-size:10px;color:var(--text3);font-family:var(--mono);word-break:break-all}
+
+.info-card{background:#FEF3C7;border:1px solid #FDE68A;border-radius:10px;padding:16px;margin-bottom:14px}
+.info-title{font-size:13px;font-weight:700;color:#92400E}
+
+.download-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media(max-width:700px){.download-row{grid-template-columns:1fr}}
+.download-card{background:#fff;border:2px solid;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px}
+.download-icon{font-size:28px}
+.download-info{flex:1}
+.download-title{font-size:14px;font-weight:800;margin-bottom:2px}
+.download-sub{font-size:11px;color:var(--text2)}
+.download-btn{color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+
+/* 주제 06 */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:700px){.why-grid{grid-template-columns:1fr 1fr}}
+.why-card{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:14px;text-align:center}
+.why-num{display:inline-block;width:28px;height:28px;background:var(--green);color:#fff;border-radius:50%;font-weight:800;line-height:28px;margin-bottom:6px;font-size:13px}
+.why-title{font-size:14px;font-weight:800;color:#065F46;margin-bottom:4px}
+.why-desc{font-size:11px;color:var(--text2);line-height:1.5}
+
+.preview-card{background:linear-gradient(135deg,#047857,#10B981);color:#fff;border-radius:14px;padding:20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.preview-info{flex:1;min-width:240px}
+.preview-title{font-size:16px;font-weight:800;margin-bottom:10px}
+.preview-features{display:flex;flex-wrap:wrap;gap:6px}
+.feature-tag{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+.preview-actions{display:flex;gap:8px;flex-wrap:wrap}
+.preview-btn{padding:9px 18px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;display:inline-block}
+.preview-btn.primary{background:#fff;color:#047857}
+.preview-btn.secondary{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+.integration-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:700px){.integration-grid{grid-template-columns:1fr}}
+.integration-card{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:10px;padding:14px;text-align:center}
+.integration-icon{font-size:28px;margin-bottom:6px}
+.integration-title{font-size:13px;font-weight:800;color:#15803D;margin-bottom:4px}
+.integration-desc{font-size:11px;color:var(--text2);line-height:1.5}
+
+/* 종합 정리 */
+.summary-table{background:rgba(255,255,255,.05);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.summary-header{display:grid;grid-template-columns:1.4fr 1fr 1.8fr 1.8fr 1.8fr;background:rgba(78,205,196,.15);padding:10px 14px;font-size:11px;font-weight:800;color:#4ECDC4;letter-spacing:.5px}
+.summary-row{display:grid;grid-template-columns:1.4fr 1fr 1.8fr 1.8fr 1.8fr;padding:12px 14px;font-size:11.5px;border-top:1px solid rgba(255,255,255,.08);align-items:center;gap:6px}
+.sm-topic{font-weight:600;color:#fff;padding-left:8px}
+.sm-dept{color:#A7F3D0;font-weight:600;font-size:11px}
+.summary-row>div:not(.sm-topic):not(.sm-dept){color:#D4D4D8;line-height:1.5}
+@media(max-width:700px){.summary-header{display:none}.summary-row{grid-template-columns:1fr;gap:4px;padding:14px}.summary-row>div{font-size:12px}}
+
+.priority-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+@media(max-width:700px){.priority-grid{grid-template-columns:1fr}}
+.priority-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px;text-align:center}
+.priority-dept{font-size:13px;font-weight:800;margin-bottom:4px}
+.priority-num{font-size:28px;font-weight:900;color:#4ECDC4}
+.priority-topics{font-size:12px;color:#fff;margin-bottom:6px;font-weight:700}
+.priority-desc{font-size:11px;color:#A1A1AA;line-height:1.5}
+
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+@media(max-width:700px){.roadmap{grid-template-columns:1fr 1fr}}
+.roadmap-step{background:rgba(255,255,255,.06);border-radius:10px;padding:14px;border-top:3px solid #4ECDC4}
+.roadmap-time{font-size:10px;font-weight:800;color:#4ECDC4;letter-spacing:1px;margin-bottom:4px}
+.roadmap-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:6px}
+.roadmap-desc{font-size:11px;color:#A1A1AA;line-height:1.5}
+
+.closing{text-align:center;padding:24px 16px;background:rgba(78,205,196,.08);border-radius:12px;margin-top:24px}
+.closing-quote{font-size:18px;font-weight:800;color:#4ECDC4;margin-bottom:6px}
+.closing-author{font-size:13px;color:#A1A1AA}
+
+footer{background:#0F1B3A;color:#fff;padding:24px;text-align:center;margin-top:0}
+.footer-content{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;text-align:left}
+@media(max-width:700px){.footer-content{flex-direction:column;text-align:center}}
+
+.dept-badge{display:inline-block}
+</style>
+
+<script>
+function copyPrompt(el){
+  const btn = el.querySelector('.copy-btn');
+  const text = el.innerText.replace(/복사$/,'').trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    if(btn){btn.textContent='✓ 복사됨';btn.classList.add('copied');setTimeout(()=>{btn.textContent='복사';btn.classList.remove('copied')},1500);}
+  });
+}
+
+// 부드러운 스크롤 (탭 내부 앵커링용)
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id = a.getAttribute('href');
+    if(id.length>1){
+      e.preventDefault();
+      const el = document.querySelector(id);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+
+// ========== 탭 전환 시스템 ==========
+(function(){
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const allTopics = document.querySelectorAll('.topic');
+  const tabNav = document.getElementById('tabNav');
+  
+  function activateTab(tabId, scroll){
+    // 모든 탭 비활성화
+    tabBtns.forEach(b => b.classList.remove('active'));
+    allTopics.forEach(t => t.classList.remove('active'));
+    
+    // 클릭된 탭 활성화
+    const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+    const targetTopic = document.getElementById(tabId);
+    
+    if(targetBtn) targetBtn.classList.add('active');
+    if(targetTopic) targetTopic.classList.add('active');
+    
+    // URL 해시 업데이트 (브라우저 히스토리 추가 없이)
+    if(history.replaceState){
+      history.replaceState(null, null, '#' + tabId);
+    }
+    
+    // 탭 네비 자체로 스크롤 (탭 네비가 sticky이므로 그 위치까지)
+    if(scroll && tabNav){
+      tabNav.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    
+    // 모바일에서 활성 탭이 보이도록 가로 스크롤
+    if(targetBtn && tabNav){
+      const btnRect = targetBtn.getBoundingClientRect();
+      const navRect = tabNav.getBoundingClientRect();
+      if(btnRect.left < navRect.left || btnRect.right > navRect.right){
+        targetBtn.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+      }
+    }
+  }
+  
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activateTab(btn.dataset.tab, true);
+    });
+  });
+  
+  // 페이지 로드 시 URL 해시 처리
+  if(window.location.hash){
+    const hashId = window.location.hash.substring(1);
+    if(document.getElementById(hashId)){
+      activateTab(hashId, false);
+    }
+  }
+  
+  // 뒤로가기/앞으로가기 처리
+  window.addEventListener('hashchange', () => {
+    const hashId = window.location.hash.substring(1);
+    if(document.getElementById(hashId)){
+      activateTab(hashId, false);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

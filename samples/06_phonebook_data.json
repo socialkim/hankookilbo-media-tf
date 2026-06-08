@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "title": "한국일보 부서별 전화번호 안내",
+    "subtitle": "실습용 가상 데이터입니다. 실제 운영 시 인사팀에서 확정한 데이터로 교체하세요.",
+    "company": "한국일보",
+    "address": "서울 중구 세종대로 17 와이즈타워",
+    "main_phone": "02-724-2114",
+    "main_fax": "02-720-7222",
+    "homepage": "https://www.hankookilbo.com",
+    "updated": "2026-06-09"
+  },
+  "categories": [
+    {
+      "id": "newsroom",
+      "name": "편집국",
+      "icon": "📰",
+      "color": "#1A56DB",
+      "departments": [
+        {"name": "정치부", "extension": "2201", "direct": "02-724-2201", "description": "정치 일반·국회·청와대·정당", "head": "정치부장", "keywords": ["정치", "국회", "청와대", "대통령", "정당", "여당", "야당", "선거"]},
+        {"name": "경제부", "extension": "2210", "direct": "02-724-2210", "description": "거시경제·금융·증권·산업", "head": "경제부장", "keywords": ["경제", "금융", "증권", "주식", "은행", "산업", "기업", "환율"]},
+        {"name": "사회부", "extension": "2220", "direct": "02-724-2220", "description": "사회 일반·사건사고·교육·노동", "head": "사회부장", "keywords": ["사회", "사건", "사고", "교육", "노동", "검찰", "경찰", "법원"]},
+        {"name": "국제부", "extension": "2230", "direct": "02-724-2230", "description": "국제·외신·특파원", "head": "국제부장", "keywords": ["국제", "해외", "외신", "특파원", "미국", "중국", "일본", "유럽"]},
+        {"name": "문화부", "extension": "2240", "direct": "02-724-2240", "description": "문화·예술·공연·전시·도서", "head": "문화부장", "keywords": ["문화", "예술", "공연", "전시", "도서", "책", "음악", "미술"]},
+        {"name": "체육부", "extension": "2250", "direct": "02-724-2250", "description": "스포츠 일반·국내외 프로스포츠·아마추어", "head": "체육부장", "keywords": ["체육", "스포츠", "야구", "축구", "농구", "골프", "올림픽"]},
+        {"name": "디지털뉴스부", "extension": "2260", "direct": "02-724-2260", "description": "온라인 속보·SNS·뉴스레터", "head": "디지털뉴스부장", "keywords": ["디지털", "온라인", "속보", "SNS", "뉴스레터", "유튜브"]},
+        {"name": "기획취재부", "extension": "2270", "direct": "02-724-2270", "description": "심층 기획·탐사보도·시리즈", "head": "기획취재부장", "keywords": ["기획", "탐사", "심층", "시리즈", "탐사보도"]},
+        {"name": "사진부", "extension": "2280", "direct": "02-724-2280", "description": "취재 사진·자료 사진·아카이브", "head": "사진부장", "keywords": ["사진", "포토", "이미지", "아카이브"]},
+        {"name": "편집부", "extension": "2290", "direct": "02-724-2290", "description": "지면 편집·헤드라인·레이아웃", "head": "편집부장", "keywords": ["편집", "지면", "헤드라인", "레이아웃", "조판"]},
+        {"name": "정책사회부", "extension": "2225", "direct": "02-724-2225", "description": "정부 정책·복지·환경·의료", "head": "정책사회부장", "keywords": ["정책", "복지", "환경", "의료", "보건", "고용"]}
+      ]
+    },
+    {
+      "id": "business",
+      "name": "광고사업본부",
+      "icon": "💼",
+      "color": "#DC2626",
+      "departments": [
+        {"name": "광고기획팀", "extension": "2310", "direct": "02-724-2310", "description": "광고 전략·캠페인·매체 기획", "head": "광고기획팀장", "keywords": ["광고", "기획", "캠페인", "매체", "전략"]},
+        {"name": "광고영업팀", "extension": "2320", "direct": "02-724-2320", "description": "기업 광고 영업·신규 클라이언트 개발", "head": "광고영업팀장", "keywords": ["광고", "영업", "기업", "클라이언트", "수주"]},
+        {"name": "공고영업팀", "extension": "2330", "direct": "02-724-2330", "description": "구청·기관 공고·법정 공고", "head": "공고영업팀장", "keywords": ["공고", "구청", "기관", "법정공고", "관공서"]},
+        {"name": "대외협력팀", "extension": "2340", "direct": "02-724-2340", "description": "지자체·공공기관 협력 (강북팀)", "head": "대외협력팀장 김신영", "keywords": ["대외협력", "지자체", "공공기관", "강북", "협업"]},
+        {"name": "행사사업팀", "extension": "2350", "direct": "02-724-2350", "description": "봉황대기·거북이마라톤·명인전 등 자체 행사", "head": "행사사업팀장", "keywords": ["행사", "봉황대기", "마라톤", "명인전", "이벤트"]},
+        {"name": "협찬개발팀", "extension": "2360", "direct": "02-724-2360", "description": "기업 협찬·후원·CSR 연계", "head": "협찬개발팀장", "keywords": ["협찬", "후원", "CSR", "기업협력", "스폰서"]},
+        {"name": "디지털마케팅팀", "extension": "2370", "direct": "02-724-2370", "description": "디지털 광고·배너·온라인 마케팅", "head": "디지털마케팅팀장", "keywords": ["디지털", "마케팅", "배너", "온라인광고", "DSP"]},
+        {"name": "콘텐츠비즈팀", "extension": "2380", "direct": "02-724-2380", "description": "브랜드 콘텐츠·네이티브 광고·PPL", "head": "콘텐츠비즈팀장", "keywords": ["콘텐츠", "네이티브", "브랜드", "PPL"]}
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "독자마케팅국",
+      "icon": "📞",
+      "color": "#059669",
+      "departments": [
+        {"name": "독자관리팀", "extension": "2410", "direct": "02-724-2410", "description": "구독·해지·배달 문의·고객 응대", "head": "독자관리팀장", "keywords": ["구독", "해지", "배달", "고객", "독자", "신문"]},
+        {"name": "구독개발팀", "extension": "2420", "direct": "02-724-2420", "description": "신규 구독 확대·캠페인·이벤트", "head": "구독개발팀장", "keywords": ["구독개발", "신규구독", "이벤트", "캠페인"]},
+        {"name": "마케팅기획팀", "extension": "2430", "direct": "02-724-2430", "description": "독자 데이터 분석·마케팅 전략", "head": "마케팅기획팀장", "keywords": ["마케팅", "데이터", "전략", "분석"]},
+        {"name": "구독센터", "extension": "1644", "direct": "1644-XXXX", "description": "한국일보 구독 상담 전화 (지면+디지털)", "head": "구독센터장", "keywords": ["구독", "신청", "상담", "콜센터", "지면", "디지털"]},
+        {"name": "디지털독자팀", "extension": "2440", "direct": "02-724-2440", "description": "한국일보 프리미엄·웹·앱 독자 관리", "head": "디지털독자팀장", "keywords": ["프리미엄", "웹", "앱", "디지털독자"]}
+      ]
+    },
+    {
+      "id": "management",
+      "name": "경영기획실",
+      "icon": "🏢",
+      "color": "#7C3AED",
+      "departments": [
+        {"name": "전략기획팀", "extension": "2510", "direct": "02-724-2510", "description": "회사 전략·중장기 계획·신사업 검토", "head": "전략기획팀장", "keywords": ["전략", "기획", "중장기", "신사업"]},
+        {"name": "재무회계팀", "extension": "2520", "direct": "02-724-2520", "description": "재무·회계·세무·자금 관리", "head": "재무회계팀장", "keywords": ["재무", "회계", "세무", "자금"]},
+        {"name": "인사총무팀", "extension": "2530", "direct": "02-724-2530", "description": "채용·인사·총무·복지", "head": "인사총무팀장", "keywords": ["인사", "채용", "총무", "복지", "급여"]},
+        {"name": "감사실", "extension": "2540", "direct": "02-724-2540", "description": "내부 감사·컴플라이언스", "head": "감사실장", "keywords": ["감사", "컴플라이언스", "내부통제"]},
+        {"name": "정보전산팀", "extension": "2550", "direct": "02-724-2550", "description": "IT 인프라·시스템 운영·헬프데스크", "head": "정보전산팀장", "keywords": ["IT", "전산", "시스템", "헬프데스크", "인터넷"]}
+      ]
+    },
+    {
+      "id": "production",
+      "name": "제작국",
+      "icon": "🖨️",
+      "color": "#EA580C",
+      "departments": [
+        {"name": "제작기획팀", "extension": "2610", "direct": "02-724-2610", "description": "신문 제작·인쇄 일정·품질 관리", "head": "제작기획팀장", "keywords": ["제작", "인쇄", "신문제작"]},
+        {"name": "출판유통팀", "extension": "2620", "direct": "02-724-2620", "description": "신문 배달·물류·지국 관리", "head": "출판유통팀장", "keywords": ["배달", "물류", "지국", "유통"]},
+        {"name": "조판팀", "extension": "2630", "direct": "02-724-2630", "description": "신문 조판·디자인·교정", "head": "조판팀장", "keywords": ["조판", "디자인", "교정"]}
+      ]
+    },
+    {
+      "id": "digital",
+      "name": "디지털콘텐츠본부",
+      "icon": "🎬",
+      "color": "#0891B2",
+      "departments": [
+        {"name": "디지털콘텐츠팀", "extension": "2710", "direct": "02-724-2710", "description": "디지털 기획 콘텐츠·시리즈물", "head": "디지털콘텐츠팀장", "keywords": ["디지털콘텐츠", "기획", "시리즈"]},
+        {"name": "영상콘텐츠팀", "extension": "2720", "direct": "02-724-2720", "description": "유튜브·숏폼·다큐 영상", "head": "영상콘텐츠팀장", "keywords": ["영상", "유튜브", "숏폼", "다큐"]},
+        {"name": "데이터저널리즘팀", "extension": "2730", "direct": "02-724-2730", "description": "데이터 분석·시각화·인터랙티브", "head": "데이터저널리즘팀장", "keywords": ["데이터", "시각화", "인터랙티브", "그래픽"]},
+        {"name": "뉴미디어팀", "extension": "2740", "direct": "02-724-2740", "description": "SNS·뉴스레터·팟캐스트", "head": "뉴미디어팀장", "keywords": ["SNS", "뉴스레터", "팟캐스트", "소셜"]}
+      ]
+    },
+    {
+      "id": "regional",
+      "name": "지방·해외 지국",
+      "icon": "🌏",
+      "color": "#9333EA",
+      "departments": [
+        {"name": "워싱턴 특파원", "extension": "-", "direct": "+1-202-XXX-XXXX", "description": "미국·국제기구 취재", "head": "워싱턴 특파원", "keywords": ["워싱턴", "미국", "특파원", "WHITE House"]},
+        {"name": "도쿄 특파원", "extension": "-", "direct": "+81-3-XXXX-XXXX", "description": "일본 정치·경제·문화 취재", "head": "도쿄 특파원", "keywords": ["도쿄", "일본", "특파원"]},
+        {"name": "베이징 특파원", "extension": "-", "direct": "+86-10-XXXX-XXXX", "description": "중국 정치·경제·사회 취재", "head": "베이징 특파원", "keywords": ["베이징", "중국", "특파원"]},
+        {"name": "베를린 특파원", "extension": "-", "direct": "+49-30-XXXX-XXXX", "description": "유럽·독일 취재", "head": "베를린 특파원", "keywords": ["베를린", "독일", "유럽", "특파원"]},
+        {"name": "부산 지국", "extension": "-", "direct": "051-XXX-XXXX", "description": "영남권 취재", "head": "부산 지국장", "keywords": ["부산", "영남", "지국"]},
+        {"name": "대구 지국", "extension": "-", "direct": "053-XXX-XXXX", "description": "대구·경북 취재", "head": "대구 지국장", "keywords": ["대구", "경북", "지국"]},
+        {"name": "광주 지국", "extension": "-", "direct": "062-XXX-XXXX", "description": "호남권 취재", "head": "광주 지국장", "keywords": ["광주", "호남", "지국"]}
+      ]
+    }
+  ]
+}

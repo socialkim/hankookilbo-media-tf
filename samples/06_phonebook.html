@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국일보 부서 전화번호 안내 · 통합 검색</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1A1A2E;--blue:#1A56DB;--red:#DC2626;--green:#059669;--purple:#7C3AED;--orange:#EA580C;--cyan:#0891B2;--violet:#9333EA;--gray:#71717A;--bg:#F5F5F5;--card:#fff;--border:#E5E7EB;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:#18181B;min-height:100vh;font-size:15px}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+
+/* 헤더 */
+.hero{background:linear-gradient(135deg,#0F1B3A,var(--navy));color:#fff;padding:36px 28px;border-radius:18px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(78,205,196,.12),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.15);padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:10px;color:#4ECDC4}
+.hero h1{font-size:28px;font-weight:900;margin-bottom:8px;letter-spacing:-.5px}
+.hero .sub{font-size:14px;opacity:.75;margin-bottom:14px}
+.hero-info{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+.hero-info span{opacity:.75}
+.hero-info strong{color:#4ECDC4}
+
+/* 검색바 */
+.search-section{background:var(--card);border-radius:16px;padding:24px;margin-bottom:24px;box-shadow:var(--shadow)}
+.search-title{font-size:13px;color:var(--gray);font-weight:700;margin-bottom:10px;letter-spacing:.5px}
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{width:100%;padding:18px 18px 18px 56px;border:2px solid var(--border);border-radius:12px;font-size:16px;font-family:inherit;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:var(--blue)}
+.search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.5}
+.search-hint{font-size:12px;color:var(--gray);margin-top:6px}
+.search-hint code{background:#F1F5F9;padding:2px 6px;border-radius:4px;font-size:11px}
+
+/* 카테고리 칩 */
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cat-chip{padding:7px 14px;background:#F9FAFB;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;color:#374151}
+.cat-chip:hover{background:#F3F4F6}
+.cat-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* 결과 카운트 */
+.result-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:0 4px;font-size:13px;color:var(--gray)}
+.result-bar strong{color:var(--navy);font-weight:700}
+
+/* 부서 카드 그리드 */
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.dept-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;border-left:4px solid;transition:all .15s;cursor:pointer}
+.dept-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.dept-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.dept-cat-tag{font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:999px;color:#fff;flex-shrink:0;margin-left:8px}
+.dept-name{font-size:16px;font-weight:800;color:#0F172A;margin-bottom:4px;line-height:1.3}
+.dept-desc{font-size:12px;color:var(--gray);line-height:1.5;margin-bottom:12px;min-height:36px}
+.dept-phone{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.5px;margin-bottom:4px;font-feature-settings:"tnum"}
+.dept-ext{font-size:11px;color:var(--gray);font-weight:600;margin-bottom:12px}
+.dept-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dept-btn{flex:1;min-width:90px;padding:9px 12px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;color:#fff;font-family:inherit;transition:opacity .15s}
+.dept-btn:hover{opacity:.85}
+.dept-btn.call{background:var(--green)}
+.dept-btn.copy{background:var(--blue)}
+.dept-btn.copied{background:#10B981 !important}
+.dept-head{font-size:11px;color:#94A3B8;margin-top:8px;font-weight:600}
+
+/* 노 결과 */
+.no-result{text-align:center;padding:60px 20px;color:var(--gray);background:var(--card);border-radius:14px}
+.no-result .icon{font-size:48px;margin-bottom:12px;opacity:.5}
+.no-result h3{font-size:18px;color:#374151;margin-bottom:8px}
+.no-result p{font-size:13px}
+
+/* 빠른 안내 */
+.quick-info{background:var(--card);border-radius:14px;padding:18px 22px;margin-bottom:24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-left:5px solid var(--blue);box-shadow:var(--shadow)}
+.quick-info .icon{font-size:28px}
+.quick-info .text{flex:1;font-size:13px;line-height:1.6}
+.quick-info strong{color:var(--navy)}
+
+/* 푸터 */
+.footer{text-align:center;padding:40px 0 0;color:var(--gray);font-size:12px;line-height:1.7}
+.footer strong{color:#374151}
+
+/* 토스트 */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:#0F172A;color:#fff;padding:14px 24px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:all .3s;pointer-events:none;z-index:1000}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  .hero h1{font-size:22px}
+  .dept-grid{grid-template-columns:1fr}
+  .search-box input{font-size:14px;padding:14px 14px 14px 48px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">🏢 한국일보 부서 전화 안내</div>
+    <h1>찾으시는 부서가 있으신가요?</h1>
+    <div class="sub">부서명·업무·키워드로 한 번에 검색하세요</div>
+    <div class="hero-info">
+      <span>📍 <strong>서울 중구 세종대로 17 와이즈타워</strong></span>
+      <span>📞 대표 <strong id="mainPhone">02-724-2114</strong></span>
+      <span>📠 팩스 <strong>02-720-7222</strong></span>
+    </div>
+  </div>
+
+  <div class="quick-info">
+    <div class="icon">💡</div>
+    <div class="text">
+      <strong>이렇게 찾아보세요</strong><br>
+      예) <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">광고</code>, <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">정치부</code>, <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">구독해지</code>, <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">강북</code> 등 키워드 입력 — 부서명·업무 내용·담당자 키워드까지 모두 검색됩니다.
+    </div>
+  </div>
+
+  <div class="search-section">
+    <div class="search-title">🔍 통합 검색</div>
+    <div class="search-box">
+      <span class="search-icon">🔎</span>
+      <input type="text" id="searchInput" placeholder="부서명 · 업무 · 키워드 (예: 광고, 정치부, 구독해지)" autocomplete="off">
+    </div>
+    <div class="search-hint">💬 자연어로 입력 가능합니다. 예: "신문 배달이 안 와요" → 독자관리팀, "광고 협찬" → 협찬개발팀</div>
+
+    <div class="cat-chips" id="catChips"></div>
+  </div>
+
+  <div class="result-bar">
+    <div>총 <strong id="totalCount">0</strong>개 부서 · 검색 결과 <strong id="resultCount">0</strong>건</div>
+    <div id="activeFilter" style="color:var(--gray)"></div>
+  </div>
+
+  <div id="deptList" class="dept-grid"></div>
+
+  <div class="footer">
+    <strong>한국일보 부서 전화번호 안내 페이지</strong><br>
+    실습용 데모 · 한국일보 미디어경영 TF 3차 교육 (2026.06.09)<br>
+    제작 가이드: ChatGPT/Claude로 JSON 데이터 생성 → HTML로 자동 구성 → 검색 기능 내장
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// 한국일보 부서 전화번호 데이터 (실습용 가상 데이터)
+// 실제 운영 시: 인사팀에서 확정한 JSON으로 교체하면 즉시 적용
+// ============================================================
+const data = {
+  "categories": [
+    {
+      "id": "newsroom","name": "편집국","icon": "📰","color": "#1A56DB",
+      "departments": [
+        {"name": "정치부", "ext": "2201", "direct": "02-724-2201", "desc": "정치 일반·국회·청와대·정당", "head": "정치부장", "keywords": ["정치","국회","청와대","대통령","정당","여당","야당","선거"]},
+        {"name": "경제부", "ext": "2210", "direct": "02-724-2210", "desc": "거시경제·금융·증권·산업", "head": "경제부장", "keywords": ["경제","금융","증권","주식","은행","산업","기업","환율"]},
+        {"name": "사회부", "ext": "2220", "direct": "02-724-2220", "desc": "사회 일반·사건사고·교육·노동", "head": "사회부장", "keywords": ["사회","사건","사고","교육","노동","검찰","경찰","법원"]},
+        {"name": "국제부", "ext": "2230", "direct": "02-724-2230", "desc": "국제·외신·특파원", "head": "국제부장", "keywords": ["국제","해외","외신","특파원","미국","중국","일본","유럽"]},
+        {"name": "문화부", "ext": "2240", "direct": "02-724-2240", "desc": "문화·예술·공연·전시·도서", "head": "문화부장", "keywords": ["문화","예술","공연","전시","도서","책","음악","미술"]},
+        {"name": "체육부", "ext": "2250", "direct": "02-724-2250", "desc": "스포츠 일반·국내외 프로스포츠", "head": "체육부장", "keywords": ["체육","스포츠","야구","축구","농구","골프","올림픽"]},
+        {"name": "디지털뉴스부", "ext": "2260", "direct": "02-724-2260", "desc": "온라인 속보·SNS·뉴스레터", "head": "디지털뉴스부장", "keywords": ["디지털","온라인","속보","SNS","뉴스레터","유튜브"]},
+        {"name": "기획취재부", "ext": "2270", "direct": "02-724-2270", "desc": "심층 기획·탐사보도·시리즈", "head": "기획취재부장", "keywords": ["기획","탐사","심층","시리즈","탐사보도"]},
+        {"name": "사진부", "ext": "2280", "direct": "02-724-2280", "desc": "취재 사진·자료 사진·아카이브", "head": "사진부장", "keywords": ["사진","포토","이미지","아카이브"]},
+        {"name": "편집부", "ext": "2290", "direct": "02-724-2290", "desc": "지면 편집·헤드라인·레이아웃", "head": "편집부장", "keywords": ["편집","지면","헤드라인","레이아웃","조판"]},
+        {"name": "정책사회부", "ext": "2225", "direct": "02-724-2225", "desc": "정부 정책·복지·환경·의료", "head": "정책사회부장", "keywords": ["정책","복지","환경","의료","보건","고용"]}
+      ]
+    },
+    {
+      "id": "business","name": "광고사업본부","icon": "💼","color": "#DC2626",
+      "departments": [
+        {"name": "광고기획팀", "ext": "2310", "direct": "02-724-2310", "desc": "광고 전략·캠페인·매체 기획", "head": "광고기획팀장", "keywords": ["광고","기획","캠페인","매체","전략"]},
+        {"name": "광고영업팀", "ext": "2320", "direct": "02-724-2320", "desc": "기업 광고 영업·신규 클라이언트 개발", "head": "광고영업팀장", "keywords": ["광고","영업","기업","클라이언트","수주"]},
+        {"name": "공고영업팀", "ext": "2330", "direct": "02-724-2330", "desc": "구청·기관 공고·법정 공고", "head": "공고영업팀장", "keywords": ["공고","구청","기관","법정공고","관공서"]},
+        {"name": "대외협력팀", "ext": "2340", "direct": "02-724-2340", "desc": "지자체·공공기관 협력 (강북팀 포함)", "head": "대외협력팀장 김신영", "keywords": ["대외협력","지자체","공공기관","강북","협업"]},
+        {"name": "행사사업팀", "ext": "2350", "direct": "02-724-2350", "desc": "봉황대기·거북이마라톤·명인전 등 자체 행사", "head": "행사사업팀장", "keywords": ["행사","봉황대기","마라톤","명인전","이벤트"]},
+        {"name": "협찬개발팀", "ext": "2360", "direct": "02-724-2360", "desc": "기업 협찬·후원·CSR 연계", "head": "협찬개발팀장", "keywords": ["협찬","후원","CSR","기업협력","스폰서"]},
+        {"name": "디지털마케팅팀", "ext": "2370", "direct": "02-724-2370", "desc": "디지털 광고·배너·온라인 마케팅", "head": "디지털마케팅팀장", "keywords": ["디지털","마케팅","배너","온라인광고","DSP"]},
+        {"name": "콘텐츠비즈팀", "ext": "2380", "direct": "02-724-2380", "desc": "브랜드 콘텐츠·네이티브 광고·PPL", "head": "콘텐츠비즈팀장", "keywords": ["콘텐츠","네이티브","브랜드","PPL"]}
+      ]
+    },
+    {
+      "id": "marketing","name": "독자마케팅국","icon": "📞","color": "#059669",
+      "departments": [
+        {"name": "독자관리팀", "ext": "2410", "direct": "02-724-2410", "desc": "구독·해지·배달 문의·고객 응대", "head": "독자관리팀장", "keywords": ["구독","해지","배달","고객","독자","신문"]},
+        {"name": "구독개발팀", "ext": "2420", "direct": "02-724-2420", "desc": "신규 구독 확대·캠페인·이벤트", "head": "구독개발팀장", "keywords": ["구독개발","신규구독","이벤트","캠페인"]},
+        {"name": "마케팅기획팀", "ext": "2430", "direct": "02-724-2430", "desc": "독자 데이터 분석·마케팅 전략", "head": "마케팅기획팀장", "keywords": ["마케팅","데이터","전략","분석"]},
+        {"name": "구독센터 (콜센터)", "ext": "1644", "direct": "1644-XXXX", "desc": "한국일보 구독 상담 전화 (지면+디지털)", "head": "구독센터장", "keywords": ["구독","신청","상담","콜센터","지면","디지털"]},
+        {"name": "디지털독자팀", "ext": "2440", "direct": "02-724-2440", "desc": "한국일보 프리미엄·웹·앱 독자 관리", "head": "디지털독자팀장", "keywords": ["프리미엄","웹","앱","디지털독자"]}
+      ]
+    },
+    {
+      "id": "management","name": "경영기획실","icon": "🏢","color": "#7C3AED",
+      "departments": [
+        {"name": "전략기획팀", "ext": "2510", "direct": "02-724-2510", "desc": "회사 전략·중장기 계획·신사업 검토", "head": "전략기획팀장", "keywords": ["전략","기획","중장기","신사업"]},
+        {"name": "재무회계팀", "ext": "2520", "direct": "02-724-2520", "desc": "재무·회계·세무·자금 관리", "head": "재무회계팀장", "keywords": ["재무","회계","세무","자금"]},
+        {"name": "인사총무팀", "ext": "2530", "direct": "02-724-2530", "desc": "채용·인사·총무·복지", "head": "인사총무팀장", "keywords": ["인사","채용","총무","복지","급여"]},
+        {"name": "감사실", "ext": "2540", "direct": "02-724-2540", "desc": "내부 감사·컴플라이언스", "head": "감사실장", "keywords": ["감사","컴플라이언스","내부통제"]},
+        {"name": "정보전산팀", "ext": "2550", "direct": "02-724-2550", "desc": "IT 인프라·시스템 운영·헬프데스크", "head": "정보전산팀장", "keywords": ["IT","전산","시스템","헬프데스크","인터넷"]}
+      ]
+    },
+    {
+      "id": "production","name": "제작국","icon": "🖨️","color": "#EA580C",
+      "departments": [
+        {"name": "제작기획팀", "ext": "2610", "direct": "02-724-2610", "desc": "신문 제작·인쇄 일정·품질 관리", "head": "제작기획팀장", "keywords": ["제작","인쇄","신문제작"]},
+        {"name": "출판유통팀", "ext": "2620", "direct": "02-724-2620", "desc": "신문 배달·물류·지국 관리", "head": "출판유통팀장", "keywords": ["배달","물류","지국","유통"]},
+        {"name": "조판팀", "ext": "2630", "direct": "02-724-2630", "desc": "신문 조판·디자인·교정", "head": "조판팀장", "keywords": ["조판","디자인","교정"]}
+      ]
+    },
+    {
+      "id": "digital","name": "디지털콘텐츠본부","icon": "🎬","color": "#0891B2",
+      "departments": [
+        {"name": "디지털콘텐츠팀", "ext": "2710", "direct": "02-724-2710", "desc": "디지털 기획 콘텐츠·시리즈물", "head": "디지털콘텐츠팀장", "keywords": ["디지털콘텐츠","기획","시리즈"]},
+        {"name": "영상콘텐츠팀", "ext": "2720", "direct": "02-724-2720", "desc": "유튜브·숏폼·다큐 영상", "head": "영상콘텐츠팀장", "keywords": ["영상","유튜브","숏폼","다큐"]},
+        {"name": "데이터저널리즘팀", "ext": "2730", "direct": "02-724-2730", "desc": "데이터 분석·시각화·인터랙티브", "head": "데이터저널리즘팀장", "keywords": ["데이터","시각화","인터랙티브","그래픽"]},
+        {"name": "뉴미디어팀", "ext": "2740", "direct": "02-724-2740", "desc": "SNS·뉴스레터·팟캐스트", "head": "뉴미디어팀장", "keywords": ["SNS","뉴스레터","팟캐스트","소셜"]}
+      ]
+    },
+    {
+      "id": "regional","name": "지방·해외 지국","icon": "🌏","color": "#9333EA",
+      "departments": [
+        {"name": "워싱턴 특파원", "ext": "-", "direct": "+1-202-XXX-XXXX", "desc": "미국·국제기구 취재", "head": "워싱턴 특파원", "keywords": ["워싱턴","미국","특파원"]},
+        {"name": "도쿄 특파원", "ext": "-", "direct": "+81-3-XXXX-XXXX", "desc": "일본 정치·경제·문화 취재", "head": "도쿄 특파원", "keywords": ["도쿄","일본","특파원"]},
+        {"name": "베이징 특파원", "ext": "-", "direct": "+86-10-XXXX-XXXX", "desc": "중국 정치·경제·사회 취재", "head": "베이징 특파원", "keywords": ["베이징","중국","특파원"]},
+        {"name": "베를린 특파원", "ext": "-", "direct": "+49-30-XXXX-XXXX", "desc": "유럽·독일 취재", "head": "베를린 특파원", "keywords": ["베를린","독일","유럽","특파원"]},
+        {"name": "부산 지국", "ext": "-", "direct": "051-XXX-XXXX", "desc": "영남권 취재", "head": "부산 지국장", "keywords": ["부산","영남","지국"]},
+        {"name": "대구 지국", "ext": "-", "direct": "053-XXX-XXXX", "desc": "대구·경북 취재", "head": "대구 지국장", "keywords": ["대구","경북","지국"]},
+        {"name": "광주 지국", "ext": "-", "direct": "062-XXX-XXXX", "desc": "호남권 취재", "head": "광주 지국장", "keywords": ["광주","호남","지국"]}
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// 평탄화된 부서 리스트 (검색 편의)
+// ============================================================
+const allDepts = [];
+data.categories.forEach(cat => {
+  cat.departments.forEach(d => {
+    allDepts.push({
+      ...d,
+      catId: cat.id,
+      catName: cat.name,
+      catIcon: cat.icon,
+      catColor: cat.color
+    });
+  });
+});
+
+// 상태
+let activeCategory = null;
+let searchQuery = '';
+
+// ============================================================
+// 렌더링
+// ============================================================
+function renderChips(){
+  const el = document.getElementById('catChips');
+  let html = `<div class="cat-chip ${!activeCategory ? 'active' : ''}" data-cat="all">전체 (${allDepts.length})</div>`;
+  data.categories.forEach(cat => {
+    html += `<div class="cat-chip ${activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}" style="${activeCategory === cat.id ? 'background:'+cat.color+';border-color:'+cat.color : ''}">${cat.icon} ${cat.name} (${cat.departments.length})</div>`;
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('.cat-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.cat;
+      activeCategory = cat === 'all' ? null : cat;
+      renderChips();
+      renderDepts();
+    });
+  });
+}
+
+function filtered(){
+  let result = allDepts;
+  if(activeCategory){
+    result = result.filter(d => d.catId === activeCategory);
+  }
+  if(searchQuery.trim()){
+    const q = searchQuery.toLowerCase().trim();
+    result = result.filter(d => {
+      const haystack = [
+        d.name, d.desc, d.head, d.catName,
+        ...(d.keywords || [])
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+  return result;
+}
+
+function renderDepts(){
+  const list = filtered();
+  document.getElementById('totalCount').textContent = allDepts.length;
+  document.getElementById('resultCount').textContent = list.length;
+
+  // 활성 필터 표시
+  const fEl = document.getElementById('activeFilter');
+  const parts = [];
+  if(activeCategory){
+    const cat = data.categories.find(c => c.id === activeCategory);
+    parts.push(`${cat.icon} ${cat.name}`);
+  }
+  if(searchQuery.trim()) parts.push(`"${searchQuery}"`);
+  fEl.textContent = parts.length ? '필터: ' + parts.join(' · ') : '';
+
+  const wrap = document.getElementById('deptList');
+  if(list.length === 0){
+    wrap.innerHTML = `<div class="no-result" style="grid-column:1/-1"><div class="icon">🔍</div><h3>검색 결과가 없습니다</h3><p>다른 키워드로 검색해 보세요</p></div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(d => `
+    <div class="dept-card" style="border-left-color:${d.catColor}">
+      <div class="dept-card-top">
+        <div>
+          <div class="dept-name">${d.name}</div>
+        </div>
+        <span class="dept-cat-tag" style="background:${d.catColor}">${d.catIcon} ${d.catName}</span>
+      </div>
+      <div class="dept-desc">${d.desc}</div>
+      <div class="dept-phone">${d.direct}</div>
+      ${d.ext !== '-' ? `<div class="dept-ext">내선번호 ${d.ext}</div>` : ''}
+      <div class="dept-actions">
+        <a href="tel:${d.direct.replace(/[^0-9+]/g,'')}" class="dept-btn call">📞 전화걸기</a>
+        <button class="dept-btn copy" onclick="copyNum(this, '${d.direct}')">📋 번호복사</button>
+      </div>
+      <div class="dept-head">👤 ${d.head}</div>
+    </div>
+  `).join('');
+}
+
+function copyNum(btn, num){
+  navigator.clipboard.writeText(num).then(() => {
+    btn.textContent = '✓ 복사됨';
+    btn.classList.add('copied');
+    showToast(`${num} 복사되었습니다`);
+    setTimeout(() => {
+      btn.textContent = '📋 번호복사';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// 검색 입력
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderDepts();
+});
+
+// 대표번호 복사
+document.getElementById('mainPhone').addEventListener('click', () => {
+  navigator.clipboard.writeText('02-724-2114');
+  showToast('대표번호 02-724-2114 복사됨');
+});
+document.getElementById('mainPhone').style.cursor = 'pointer';
+
+// 초기 렌더링
+renderChips();
+renderDepts();
+</script>
+</body>
+</html>
